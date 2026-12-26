@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Catalogue & Ordering</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-surface: #f8fafc;
+      --bg-card: #ffffff;
+      --primary: #00a8e8;
+      --primary-hover: #008fc7;
+      --primary-active: #0077a6;
+      --primary-soft: #e6f6fc;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --transition: 0.18s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-tagline {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary);
+      outline: none;
+    }
+
+    .connection-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .connection-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--warning);
+      flex-shrink: 0;
+    }
+
+    .connection-badge.connected {
+      border-color: #a7f3d0;
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .connection-badge.connected .connection-dot {
+      background-color: var(--success);
+    }
+
+    .connection-badge.disconnected {
+      border-color: #fecaca;
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .connection-badge.disconnected .connection-dot {
+      background-color: var(--danger);
+    }
+
+    /* Hero / Search Section */
+    .catalogue-hero {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-page);
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      line-height: 1.18;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 24px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    .search-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-group {
+      position: relative;
+      flex: 1 1 300px;
+      max-width: 560px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 42px 0 42px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background-color: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+
+    .search-clear-btn:hover,
+    .search-clear-btn:focus-visible {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .results-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Main Catalogue */
+    .catalogue-section {
+      padding: 36px 0 64px;
+      min-height: 420px;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+    }
+
+    .alert-banner.visible {
+      display: block;
+    }
+
+    .alert-banner.error {
+      background-color: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    /* Product Card */
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .product-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-container {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .gallery-grid.count-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-grid.count-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid.count-3 {
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .gallery-grid.count-3 .gallery-tile:first-child {
+      grid-row: 1 / span 2;
+      aspect-ratio: 4 / 3;
+      height: 100%;
+    }
+
+    .gallery-grid.count-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-tile {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: #e2e8f0;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      padding: 0;
+      display: block;
+      width: 100%;
+      text-align: left;
+      transition: border-color var(--transition);
+    }
+
+    .gallery-tile:hover,
+    .gallery-tile:focus-visible {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .gallery-tile img,
+    .gallery-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-tile iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      pointer-events: none;
+    }
+
+    .video-indicator {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    .video-play-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: rgba(15, 23, 42, 0.78);
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffffff;
+    }
+
+    .gallery-more-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.62);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .media-fallback {
+      width: 100%;
+      height: 100%;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .no-media-box {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    .type-badge.link {
+      border-color: #bae6fd;
+      background-color: var(--primary-soft);
+      color: var(--primary-active);
+    }
+
+    .product-price {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .product-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .product-description {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .card-footer {
+      padding: 0 20px 20px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+      text-align: center;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      background-color: var(--primary-active);
+    }
+
+    .btn-primary:disabled {
+      background-color: #93c5fd;
+      background-color: #7dd3fc;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+      border-color: var(--text-muted);
+    }
+
+    /* Empty & Loading States */
+    .state-panel {
+      text-align: center;
+      padding: 56px 24px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-surface);
+      max-width: 640px;
+      margin: 12px auto;
+    }
+
+    .state-panel h2 {
+      margin: 12px 0 8px;
+      font-size: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .state-panel p {
+      margin: 0 auto 20px;
+      max-width: 440px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .skeleton-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--bg-card);
+    }
+
+    .skeleton-block {
+      background-color: #e2e8f0;
+    }
+
+    .skeleton-media {
+      height: 210px;
+      width: 100%;
+    }
+
+    .skeleton-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      border-radius: 6px;
+    }
+
+    .skeleton-line.short { width: 45%; }
+    .skeleton-line.title { height: 20px; width: 78%; }
+    .skeleton-line.full { width: 100%; }
+    .skeleton-line.btn { height: 44px; width: 100%; margin-top: 8px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-page);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-dialog.viewer-dialog {
+      max-width: 980px;
+      background-color: #0f172a;
+      border-color: #334155;
+      color: #ffffff;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .viewer-dialog .modal-header {
+      border-bottom-color: #334155;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .modal-subtitle {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .viewer-dialog .modal-subtitle {
+      color: #cbd5e1;
+    }
+
+    .modal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .modal-close-btn:hover,
+    .modal-close-btn:focus-visible {
+      background-color: #e2e8f0;
+      outline: none;
+    }
+
+    .viewer-dialog .modal-close-btn {
+      background-color: #1e293b;
+      border-color: #475569;
+      color: #ffffff;
+    }
+
+    .viewer-dialog .modal-close-btn:hover,
+    .viewer-dialog .modal-close-btn:focus-visible {
+      background-color: #334155;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Viewer Stage */
+    .viewer-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 340px;
+      max-height: 68vh;
+      background-color: #020617;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .viewer-stage img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+
+    .viewer-stage video {
+      width: 100%;
+      max-height: 68vh;
+      background-color: #000000;
+    }
+
+    .viewer-stage iframe {
+      width: 100%;
+      height: min(65vh, 520px);
+      border: 0;
+      background-color: #000000;
+    }
+
+    .viewer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .viewer-counter {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    /* Order Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .required-mark {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .optional-mark {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-left: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    textarea.form-control {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .form-message {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .form-message.visible {
+      display: block;
+    }
+
+    .form-message.error {
+      background-color: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .form-message.success {
+      background-color: var(--success-bg);
+      border-color: #a7f3d0;
+      color: var(--success);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      padding: 32px 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 35;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .back-to-top.visible {
+      display: flex;
+    }
+
+    .back-to-top:hover,
+    .back-to-top:focus-visible {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .products-grid,
+      .skeleton-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .products-grid,
+      .skeleton-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalogue-hero {
+        padding: 28px 0 22px;
+      }
+
+      .modal-header,
+      .modal-body,
+      .modal-footer {
+        padding: 16px;
+      }
+
+      .modal-footer {
+        flex-direction: column-reverse;
+      }
+
+      .modal-footer .btn {
+        width: 100%;
+      }
+
+      .viewer-nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Catalogue Home">
+        <span class="brand-mark" aria-hidden="true">PC</span>
+        <span class="brand-text">
+          <span class="brand-name" id="brandNameText">BeOneIII Catalogue</span>
+          <span class="brand-tagline">Products, Printing & Services</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#catalogue">Catalogue</a>
+          <a href="#contact-footer">Information</a>
+        </nav>
+
+        <div class="connection-badge" id="connectionBadge" role="status" aria-live="polite">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connectionText">Connecting...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="catalogue-hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Browse our products and place your order</h1>
+          <p class="hero-subtitle">
+            Explore our published products, print solutions, and partner services. Select any visual to inspect it in full size.
+          </p>
+
+          <div class="search-bar-wrap">
+            <div class="search-input-group">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="searchInput" class="sr-only">Search products</label>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search products by name, description, or keyword..."
+                autocomplete="off"
+              />
+              <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="results-meta" id="resultsMeta" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogue-section" id="catalogue" aria-label="Product catalogue">
+      <div class="container">
+        <div class="alert-banner error" id="catalogueErrorBanner" role="alert"></div>
+
+        <!-- Loading Skeletons -->
+        <div class="skeleton-grid" id="loadingSkeletons" aria-label="Loading products">
+          <div class="skeleton-card">
+            <div class="skeleton-block skeleton-media"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-block skeleton-line short"></div>
+              <div class="skeleton-block skeleton-line title"></div>
+              <div class="skeleton-block skeleton-line full"></div>
+              <div class="skeleton-block skeleton-line full"></div>
+              <div class="skeleton-block skeleton-line btn"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-block skeleton-media"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-block skeleton-line short"></div>
+              <div class="skeleton-block skeleton-line title"></div>
+              <div class="skeleton-block skeleton-line full"></div>
+              <div class="skeleton-block skeleton-line full"></div>
+              <div class="skeleton-block skeleton-line btn"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-block skeleton-media"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-block skeleton-line short"></div>
+              <div class="skeleton-block skeleton-line title"></div>
+              <div class="skeleton-block skeleton-line full"></div>
+              <div class="skeleton-block skeleton-line full"></div>
+              <div class="skeleton-block skeleton-line btn"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="productsGrid" hidden></div>
+
+        <!-- Empty Catalogue State -->
+        <div class="state-panel" id="emptyCatalogueState" hidden>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted); margin: 0 auto;" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          <h2>No published products yet</h2>
+          <p>Products published by the administrator will appear here automatically without needing to refresh this page.</p>
+        </div>
+
+        <!-- No Search Results State -->
+        <div class="state-panel" id="noResultsState" hidden>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted); margin: 0 auto;" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <h2>No matching products found</h2>
+          <p id="noResultsText">Try adjusting your search term or clear the search to view all available products.</p>
+          <button type="button" class="btn btn-secondary" id="resetSearchBtn">Clear Search</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">BeOneIII Catalogue</span> &mdash; Online product showcase and order request platform.
+      </div>
+      <div>&copy; <span id="currentYear"></span> All rights reserved.</div>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Full-Size Visual Viewer Modal -->
+  <div class="modal-backdrop" id="viewerModal" role="dialog" aria-modal="true" aria-labelledby="viewerModalTitle">
+    <div class="modal-dialog viewer-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="viewerModalTitle">Product Visual</h2>
+          <p class="modal-subtitle" id="viewerModalSubtitle"></p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeViewerBtn" aria-label="Close visual viewer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="viewer-stage" id="viewerStage"></div>
+        <div class="viewer-nav" id="viewerNav">
+          <button type="button" class="btn btn-secondary" id="viewerPrevBtn">Previous</button>
+          <span class="viewer-counter" id="viewerCounter"></span>
+          <button type="button" class="btn btn-secondary" id="viewerNextBtn">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Order Modal -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="orderModalTitle">Place Your Order</h2>
+          <p class="modal-subtitle" id="orderModalSubtitle"></p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeOrderBtn" aria-label="Close order form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="orderForm" novalidate>
+        <div class="modal-body">
+          <div class="form-message" id="orderFormMessage" role="alert" aria-live="polite"></div>
+
+          <div class="form-grid" id="orderFormFields">
+            <div class="form-group">
+              <label class="form-label" for="businessName">Business name<span class="required-mark">*</span></label>
+              <input class="form-control" type="text" id="businessName" name="businessName" maxlength="120" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="businessAddress">Business address<span class="required-mark">*</span></label>
+              <input class="form-control" type="text" id="businessAddress" name="businessAddress" maxlength="250" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="services">Business services or products<span class="required-mark">*</span></label>
+              <input class="form-control" type="text" id="services" name="services" maxlength="200" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="specifications">Individual item size or specifications<span class="required-mark">*</span></label>
+              <input class="form-control" type="text" id="specifications" name="specifications" maxlength="200" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="quantity">Total number of copies or quantity<span class="required-mark">*</span></label>
+              <input class="form-control" type="number" id="quantity" name="quantity" min="1" max="1000000" step="1" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="designTheme">Preferred design theme<span class="required-mark">*</span></label>
+              <input class="form-control" type="text" id="designTheme" name="designTheme" maxlength="160" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="businessDescription">Short business description<span class="required-mark">*</span></label>
+              <textarea class="form-control" id="businessDescription" name="businessDescription" maxlength="600" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact">Business contact number<span class="required-mark">*</span></label>
+              <input class="form-control" type="tel" id="contact" name="contact" maxlength="40" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Business email<span class="required-mark">*</span></label>
+              <input class="form-control" type="email" id="email" name="email" maxlength="150" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="website">Business website<span class="optional-mark">(optional)</span></label>
+              <input class="form-control" type="url" id="website" name="website" maxlength="250" placeholder="https://example.com" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="deliveryLocation">Delivery location<span class="required-mark">*</span></label>
+              <input class="form-control" type="text" id="deliveryLocation" name="deliveryLocation" maxlength="250" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="deliveryContact">Delivery contact<span class="required-mark">*</span></label>
+              <input class="form-control" type="tel" id="deliveryContact" name="deliveryContact" maxlength="60" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="additionalInstructions">Additional instructions<span class="optional-mark">(optional)</span></label>
+              <textarea class="form-control" id="additionalInstructions" name="additionalInstructions" maxlength="1000" placeholder="Any extra notes, deadlines, or delivery preferences..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelOrderBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitOrderBtn">Submit Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      push,
+      set,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+    // Exact supplied Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLNbyiUjs4OH3vRbQX9uhqRcLWwTISuVQ",
+      authDomain: "working-e9c52.firebaseapp.com",
+      databaseURL: "https://working-e9c52-default-rtdb.firebaseio.com",
+      projectId: "working-e9c52",
+      storageBucket: "working-e9c52.firebasestorage.app",
+      messagingSenderId: "395671039355",
+      appId: "1:395671039355:web:cdcb6125a57c180fb7a1de",
+      measurementId: "G-NDJ57G65B5"
+    };
+
+    // Initialize Firebase once
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    // Database path constants (must match ADMIN.HTML in Stage 2)
+    const PUBLIC_PRODUCTS_PATH = "publicProducts";
+    const ORDERS_PATH = "orders";
+
+    // Application state
+    const state = {
+      products: [],
+      productsMap: new Map(),
+      hasLoadedInitial: false,
+      searchQuery: "",
+      activeOrderProduct: null,
+      isSubmittingOrder: false,
+      viewer: {
+        productName: "",
+        visuals: [],
+        currentIndex: 0,
+        lastFocusedElement: null
+      }
+    };
+
+    // DOM references
+    const dom = {
+      connectionBadge: document.getElementById("connectionBadge"),
+      connectionText: document.getElementById("connectionText"),
+      searchInput: document.getElementById("searchInput"),
+      searchClearBtn: document.getElementById("searchClearBtn"),
+      resetSearchBtn: document.getElementById("resetSearchBtn"),
+      resultsMeta: document.getElementById("resultsMeta"),
+      catalogueErrorBanner: document.getElementById("catalogueErrorBanner"),
+      loadingSkeletons: document.getElementById("loadingSkeletons"),
+      productsGrid: document.getElementById("productsGrid"),
+      emptyCatalogueState: document.getElementById("emptyCatalogueState"),
+      noResultsState: document.getElementById("noResultsState"),
+      noResultsText: document.getElementById("noResultsText"),
+      currentYear: document.getElementById("currentYear"),
+      backToTopBtn: document.getElementById("backToTopBtn"),
+      // Viewer modal
+      viewerModal: document.getElementById("viewerModal"),
+      viewerModalTitle: document.getElementById("viewerModalTitle"),
+      viewerModalSubtitle: document.getElementById("viewerModalSubtitle"),
+      viewerStage: document.getElementById("viewerStage"),
+      viewerNav: document.getElementById("viewerNav"),
+      viewerPrevBtn: document.getElementById("viewerPrevBtn"),
+      viewerNextBtn: document.getElementById("viewerNextBtn"),
+      viewerCounter: document.getElementById("viewerCounter"),
+      closeViewerBtn: document.getElementById("closeViewerBtn"),
+      // Order modal
+      orderModal: document.getElementById("orderModal"),
+      orderModalTitle: document.getElementById("orderModalTitle"),
+      orderModalSubtitle: document.getElementById("orderModalSubtitle"),
+      orderForm: document.getElementById("orderForm"),
+      orderFormFields: document.getElementById("orderFormFields"),
+      orderFormMessage: document.getElementById("orderFormMessage"),
+      submitOrderBtn: document.getElementById("submitOrderBtn"),
+      cancelOrderBtn: document.getElementById("cancelOrderBtn"),
+      closeOrderBtn: document.getElementById("closeOrderBtn")
+    };
+
+    dom.currentYear.textContent = String(new Date().getFullYear());
+
+    // =========================================================================
+    // URL & MEDIA HELPERS
+    // =========================================================================
+
+    function sanitizeSafeUrl(rawUrl) {
+      if (typeof rawUrl !== "string") return "";
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return "";
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+        return "";
+      } catch {
+        return "";
+      }
+    }
+
+    function extractGoogleDriveFileId(url) {
+      if (typeof url !== "string") return null;
+      const patterns = [
+        /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i,
+        /drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/i,
+        /drive\.google\.com\/uc\?.*?id=([a-zA-Z0-9_-]+)/i,
+        /drive\.google\.com\/thumbnail\?.*?id=([a-zA-Z0-9_-]+)/i
+      ];
+      for (const pattern of patterns) {
+        const match = url.match(pattern);
+        if (match && match[1]) {
+          return match[1];
+        }
+      }
+      return null;
+    }
+
+    function resolveMediaSource(visual) {
+      const safeUrl = sanitizeSafeUrl(visual.url);
+      if (!safeUrl) {
+        return { kind: "invalid", src: "" };
+      }
+
+      const driveId = extractGoogleDriveFileId(safeUrl);
+      if (visual.type === "video") {
+        if (driveId) {
+          return {
+            kind: "iframe",
+            src: `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`
+          };
+        }
+        return { kind: "video", src: safeUrl };
+      }
+
+      // Default to image
+      if (driveId) {
+        return {
+          kind: "image",
+          src: `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w1200`,
+          fallbackSrc: `https://drive.google.com/uc?export=view&id=${encodeURIComponent(driveId)}`
+        };
+      }
+      return { kind: "image", src: safeUrl };
+    }
+
+    function normalizeVisuals(rawVisuals) {
+      if (!rawVisuals || typeof rawVisuals !== "object") return [];
+      const list = Array.isArray(rawVisuals)
+        ? rawVisuals
+        : Object.values(rawVisuals);
+
+      return list
+        .filter((item) => item && typeof item === "object" && typeof item.url === "string" && item.url.trim())
+        .map((item, idx) => ({
+          type: item.type === "video" ? "video" : "image",
+          url: item.url.trim(),
+          position: typeof item.position === "number" ? item.position : idx
+        }))
+        .sort((a, b) => a.position - b.position);
+    }
+
+    function createMediaFallbackElement(labelText) {
+      const fallback = document.createElement("div");
+      fallback.className = "media-fallback";
+      fallback.innerHTML = `
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+      `;
+      const span = document.createElement("span");
+      span.textContent = labelText;
+      fallback.appendChild(span);
+      return fallback;
+    }
+
+    function buildGalleryElement(product) {
+      const container = document.createElement("div");
+      container.className = "gallery-container";
+
+      const visuals = product.visuals;
+      if (!visuals.length) {
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "no-media-box";
+        emptyBox.textContent = "No preview available";
+        container.appendChild(emptyBox);
+        return container;
+      }
+
+      const maxVisible = Math.min(visuals.length, 4);
+      const grid = document.createElement("div");
+      grid.className = `gallery-grid count-${maxVisible}`;
+
+      for (let i = 0; i < maxVisible; i++) {
+        const visual = visuals[i];
+        const resolved = resolveMediaSource(visual);
+
+        const tileBtn = document.createElement("button");
+        tileBtn.type = "button";
+        tileBtn.className = "gallery-tile";
+        tileBtn.setAttribute(
+          "aria-label",
+          `View ${visual.type} ${i + 1} of ${visuals.length} for ${product.name}`
+        );
+
+        if (resolved.kind === "invalid") {
+          tileBtn.appendChild(createMediaFallbackElement("Unavailable media"));
+        } else if (resolved.kind === "image") {
+          const img = document.createElement("img");
+          img.src = resolved.src;
+          img.alt = `${product.name} preview ${i + 1}`;
+          img.loading = "lazy";
+          img.addEventListener("error", () => {
+            if (resolved.fallbackSrc && img.dataset.triedFallback !== "1") {
+              img.dataset.triedFallback = "1";
+              img.src = resolved.fallbackSrc;
+              return;
+            }
+            img.replaceWith(createMediaFallbackElement("Image unavailable"));
+          });
+          tileBtn.appendChild(img);
+        } else if (resolved.kind === "video") {
+          const video = document.createElement("video");
+          video.src = resolved.src;
+          video.muted = true;
+          video.preload = "metadata";
+          video.playsInline = true;
+          video.addEventListener("error", () => {
+            video.replaceWith(createMediaFallbackElement("Video unavailable"));
+          });
+          tileBtn.appendChild(video);
+
+          const indicator = document.createElement("div");
+          indicator.className = "video-indicator";
+          indicator.innerHTML = `
+            <span class="video-play-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </span>
+          `;
+          tileBtn.appendChild(indicator);
+        } else if (resolved.kind === "iframe") {
+          const iframe = document.createElement("iframe");
+          iframe.src = resolved.src;
+          iframe.title = `${product.name} video preview ${i + 1}`;
+          iframe.loading = "lazy";
+          iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
+          tileBtn.appendChild(iframe);
+
+          const indicator = document.createElement("div");
+          indicator.className = "video-indicator";
+          indicator.innerHTML = `
+            <span class="video-play-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </span>
+          `;
+          tileBtn.appendChild(indicator);
+        }
+
+        if (i === 3 && visuals.length > 4) {
+          const moreOverlay = document.createElement("div");
+          moreOverlay.className = "gallery-more-overlay";
+          moreOverlay.textContent = `+${visuals.length - 4}`;
+          tileBtn.appendChild(moreOverlay);
+        }
+
+        tileBtn.addEventListener("click", () => {
+          openViewer(product, i, tileBtn);
+        });
+
+        grid.appendChild(tileBtn);
+      }
+
+      container.appendChild(grid);
+      return container;
+    }
+
+    // =========================================================================
+    // CATALOGUE RENDERING & SEARCH
+    // =========================================================================
+
+    function formatPrice(price) {
+      if (price === null || price === undefined || price === "") return "";
+      if (typeof price === "number" && Number.isFinite(price)) {
+        return String(price);
+      }
+      return String(price).trim();
+    }
+
+    function normalizeProduct(productId, raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const type = raw.type === "link" ? "link" : raw.type === "normal" ? "normal" : null;
+      if (!type) return null;
+
+      return {
+        id: productId,
+        name: typeof raw.name === "string" ? raw.name.trim() : "Untitled Product",
+        description: typeof raw.description === "string" ? raw.description.trim() : "",
+        type,
+        visuals: normalizeVisuals(raw.visuals),
+        price: formatPrice(raw.price),
+        destinationUrl: typeof raw.destinationUrl === "string" ? raw.destinationUrl.trim() : "",
+        linkBehaviour: raw.linkBehaviour === "external" ? "external" : "internal",
+        keywords: typeof raw.keywords === "string" ? raw.keywords.trim() : "",
+        status: typeof raw.status === "string" ? raw.status : "published",
+        createdAt: typeof raw.createdAt === "number" ? raw.createdAt : 0,
+        updatedAt: typeof raw.updatedAt === "number" ? raw.updatedAt : 0
+      };
+    }
+
+    function buildProductCard(product) {
+      const card = document.createElement("article");
+      card.className = "product-card";
+      card.dataset.productId = product.id;
+
+      // Gallery
+      card.appendChild(buildGalleryElement(product));
+
+      // Body
+      const body = document.createElement("div");
+      body.className = "card-body";
+
+      const metaRow = document.createElement("div");
+      metaRow.className = "card-meta-row";
+
+      const badge = document.createElement("span");
+      badge.className = `type-badge ${product.type === "link" ? "link" : "normal"}`;
+      badge.textContent = product.type === "link" ? "External / Link" : "Product / Service";
+      metaRow.appendChild(badge);
+
+      if (product.type === "normal" && product.price) {
+        const priceEl = document.createElement("span");
+        priceEl.className = "product-price";
+        priceEl.textContent = product.price;
+        metaRow.appendChild(priceEl);
+      }
+
+      const title = document.createElement("h2");
+      title.className = "product-title";
+      title.textContent = product.name;
+
+      const description = document.createElement("p");
+      description.className = "product-description";
+      description.textContent = product.description;
+
+      body.appendChild(metaRow);
+      body.appendChild(title);
+      body.appendChild(description);
+      card.appendChild(body);
+
+      // Footer action
+      const footer = document.createElement("div");
+      footer.className = "card-footer";
+
+      if (product.type === "normal") {
+        const orderBtn = document.createElement("button");
+        orderBtn.type = "button";
+        orderBtn.className = "btn btn-primary btn-block";
+        orderBtn.textContent = "Place Order Now";
+        orderBtn.addEventListener("click", () => openOrderModal(product));
+        footer.appendChild(orderBtn);
+      } else {
+        const safeDest = sanitizeSafeUrl(product.destinationUrl);
+        if (safeDest) {
+          const linkBtn = document.createElement("a");
+          linkBtn.className = "btn btn-primary btn-block";
+          linkBtn.href = safeDest;
+          linkBtn.textContent = "Click Now";
+          if (product.linkBehaviour === "external") {
+            linkBtn.target = "_blank";
+            linkBtn.rel = "noopener noreferrer";
+          }
+          footer.appendChild(linkBtn);
+        } else {
+          const disabledBtn = document.createElement("button");
+          disabledBtn.type = "button";
+          disabledBtn.className = "btn btn-primary btn-block";
+          disabledBtn.textContent = "Link Unavailable";
+          disabledBtn.disabled = true;
+          footer.appendChild(disabledBtn);
+        }
+      }
+
+      card.appendChild(footer);
+      return card;
+    }
+
+    function getFilteredProducts() {
+      const query = state.searchQuery.trim().toLowerCase();
+      if (!query) return state.products;
+
+      return state.products.filter((product) => {
+        const haystack = [
+          product.name,
+          product.description,
+          product.keywords
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(query);
+      });
+    }
+
+    function renderCatalogue() {
+      if (!state.hasLoadedInitial) {
+        dom.loadingSkeletons.hidden = false;
+        dom.productsGrid.hidden = true;
+        dom.emptyCatalogueState.hidden = true;
+        dom.noResultsState.hidden = true;
+        dom.resultsMeta.textContent = "";
+        return;
+      }
+
+      dom.loadingSkeletons.hidden = true;
+
+      if (!state.products.length) {
+        dom.productsGrid.hidden = true;
+        dom.emptyCatalogueState.hidden = false;
+        dom.noResultsState.hidden = true;
+        dom.resultsMeta.textContent = "0 products available";
+        return;
+      }
+
+      dom.emptyCatalogueState.hidden = true;
+      const filtered = getFilteredProducts();
+
+      if (state.searchQuery.trim()) {
+        dom.resultsMeta.textContent = `Showing ${filtered.length} of ${state.products.length} product${state.products.length === 1 ? "" : "s"}`;
+      } else {
+        dom.resultsMeta.textContent = `${state.products.length} product${state.products.length === 1 ? "" : "s"} available`;
+      }
+
+      if (!filtered.length) {
+        dom.productsGrid.hidden = true;
+        dom.noResultsState.hidden = false;
+        dom.noResultsText.textContent = `No products matched "${state.searchQuery.trim()}". Try a different term or clear the search.`;
+        return;
+      }
+
+      dom.noResultsState.hidden = true;
+      dom.productsGrid.hidden = false;
+      dom.productsGrid.innerHTML = "";
+
+      const fragment = document.createDocumentFragment();
+      for (const product of filtered) {
+        fragment.appendChild(buildProductCard(product));
+      }
+      dom.productsGrid.appendChild(fragment);
+    }
+
+    function updateSearchQuery(value) {
+      state.searchQuery = value;
+      dom.searchClearBtn.classList.toggle("visible", value.length > 0);
+      renderCatalogue();
+    }
+
+    // =========================================================================
+    // FULL-SIZE VISUAL VIEWER MODAL
+    // =========================================================================
+
+    function renderViewerSlide() {
+      const { visuals, currentIndex, productName } = state.viewer;
+      const visual = visuals[currentIndex];
+      dom.viewerStage.innerHTML = "";
+
+      if (!visual) {
+        dom.viewerStage.appendChild(createMediaFallbackElement("Visual not available"));
+        return;
+      }
+
+      const resolved = resolveMediaSource(visual);
+      if (resolved.kind === "invalid") {
+        dom.viewerStage.appendChild(createMediaFallbackElement("Unavailable media link"));
+      } else if (resolved.kind === "image") {
+        const img = document.createElement("img");
+        img.src = resolved.src;
+        img.alt = `${productName} visual ${currentIndex + 1}`;
+        img.addEventListener("error", () => {
+          if (resolved.fallbackSrc && img.dataset.triedFallback !== "1") {
+            img.dataset.triedFallback = "1";
+            img.src = resolved.fallbackSrc;
+            return;
+          }
+          img.replaceWith(createMediaFallbackElement("Image could not be loaded"));
+        });
+        dom.viewerStage.appendChild(img);
+      } else if (resolved.kind === "video") {
+        const video = document.createElement("video");
+        video.src = resolved.src;
+        video.controls = true;
+        video.playsInline = true;
+        video.addEventListener("error", () => {
+          video.replaceWith(createMediaFallbackElement("Video could not be loaded"));
+        });
+        dom.viewerStage.appendChild(video);
+      } else if (resolved.kind === "iframe") {
+        const iframe = document.createElement("iframe");
+        iframe.src = resolved.src;
+        iframe.title = `${productName} video ${currentIndex + 1}`;
+        iframe.allowFullscreen = true;
+        iframe.setAttribute("allow", "autoplay; fullscreen");
+        dom.viewerStage.appendChild(iframe);
+      }
+
+      dom.viewerModalSubtitle.textContent = visual.type === "video" ? "Video preview" : "Image preview";
+      dom.viewerCounter.textContent = `${currentIndex + 1} / ${visuals.length}`;
+
+      const hasMultiple = visuals.length > 1;
+      dom.viewerNav.style.display = hasMultiple ? "flex" : "none";
+      dom.viewerPrevBtn.disabled = !hasMultiple;
+      dom.viewerNextBtn.disabled = !hasMultiple;
+    }
+
+    function openViewer(product, startIndex, triggerElement) {
+      if (!product.visuals.length) return;
+      state.viewer.productName = product.name;
+      state.viewer.visuals = product.visuals;
+      state.viewer.currentIndex = Math.max(0, Math.min(startIndex, product.visuals.length - 1));
+      state.viewer.lastFocusedElement = triggerElement || document.activeElement;
+
+      dom.viewerModalTitle.textContent = product.name;
+      renderViewerSlide();
+      dom.viewerModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      dom.closeViewerBtn.focus();
+    }
+
+    function closeViewer() {
+      if (!dom.viewerModal.classList.contains("open")) return;
+      dom.viewerModal.classList.remove("open");
+      dom.viewerStage.innerHTML = ""; // Stop video playback
+      document.body.style.overflow = "";
+      if (state.viewer.lastFocusedElement && typeof state.viewer.lastFocusedElement.focus === "function") {
+        state.viewer.lastFocusedElement.focus();
+      }
+      state.viewer.lastFocusedElement = null;
+    }
+
+    function stepViewer(delta) {
+      const len = state.viewer.visuals.length;
+      if (len <= 1) return;
+      state.viewer.currentIndex = (state.viewer.currentIndex + delta + len) % len;
+      renderViewerSlide();
+    }
+
+    // =========================================================================
+    // ORDER MODAL & SUBMISSION
+    // =========================================================================
+
+    function setOrderMessage(type, text) {
+      if (!text) {
+        dom.orderFormMessage.textContent = "";
+        dom.orderFormMessage.className = "form-message";
+        return;
+      }
+      dom.orderFormMessage.textContent = text;
+      dom.orderFormMessage.className = `form-message visible ${type}`;
+    }
+
+    function openOrderModal(product) {
+      if (!product || product.type !== "normal") return;
+      state.activeOrderProduct = product;
+      state.isSubmittingOrder = false;
+
+      dom.orderForm.reset();
+      dom.orderFormFields.style.display = "grid";
+      dom.submitOrderBtn.style.display = "inline-flex";
+      dom.submitOrderBtn.disabled = false;
+      dom.submitOrderBtn.textContent = "Submit Order";
+      dom.cancelOrderBtn.textContent = "Cancel";
+      setOrderMessage("", "");
+
+      dom.orderModalTitle.textContent = `Order: ${product.name}`;
+      dom.orderModalSubtitle.textContent = `You are ordering ${product.name}. Please provide the information below so we can process your request.`;
+
+      dom.orderModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("businessName").focus();
+    }
+
+    function closeOrderModal() {
+      if (!dom.orderModal.classList.contains("open")) return;
+      dom.orderModal.classList.remove("open");
+      document.body.style.overflow = "";
+      state.activeOrderProduct = null;
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    async function handleOrderSubmit(event) {
+      event.preventDefault();
+      if (state.isSubmittingOrder) return;
+
+      const selected = state.activeOrderProduct;
+      if (!selected) {
+        setOrderMessage("error", "No product is currently selected.");
+        return;
+      }
+
+      // Verify product is still available in live publicProducts state
+      const liveProduct = state.productsMap.get(selected.id);
+      if (!liveProduct || liveProduct.type !== "normal") {
+        setOrderMessage(
+          "error",
+          "This product is no longer available for ordering. Please close this form and refresh the catalogue."
+        );
+        return;
+      }
+
+      const formData = new FormData(dom.orderForm);
+      const getText = (key) => String(formData.get(key) || "").trim();
+
+      const businessName = getText("businessName");
+      const businessAddress = getText("businessAddress");
+      const services = getText("services");
+      const specifications = getText("specifications");
+      const quantityRaw = getText("quantity");
+      const quantity = Number(quantityRaw);
+      const businessDescription = getText("businessDescription");
+      const designTheme = getText("designTheme");
+      const contact = getText("contact");
+      const email = getText("email");
+      const website = getText("website");
+      const deliveryLocation = getText("deliveryLocation");
+      const deliveryContact = getText("deliveryContact");
+      const additionalInstructions = getText("additionalInstructions");
+
+      // Required field validation
+      if (
+        !businessName ||
+        !businessAddress ||
+        !services ||
+        !specifications ||
+        !quantityRaw ||
+        !businessDescription ||
+        !designTheme ||
+        !contact ||
+        !email ||
+        !deliveryLocation ||
+        !deliveryContact
+      ) {
+        setOrderMessage("error", "Please fill in all required fields marked with *.");
+        return;
+      }
+
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        setOrderMessage("error", "Please enter a valid whole number quantity of at least 1.");
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        setOrderMessage("error", "Please enter a valid business email address.");
+        return;
+      }
+
+      if (website && !sanitizeSafeUrl(website)) {
+        setOrderMessage("error", "Please enter a valid website URL starting with https:// or http://, or leave it empty.");
+        return;
+      }
+
+      // Build agreed customer object (must match Firebase Security Rules)
+      const customerPayload = {
+        businessName,
+        businessAddress,
+        services,
+        specifications,
+        quantity,
+        businessDescription,
+        designTheme,
+        contact,
+        email,
+        website: website ? sanitizeSafeUrl(website) : "",
+        deliveryLocation,
+        deliveryContact
+      };
+
+      if (additionalInstructions) {
+        customerPayload.additionalInstructions = additionalInstructions;
+      }
+
+      const orderPayload = {
+        productId: liveProduct.id,
+        productName: liveProduct.name,
+        productSnapshot: {
+          name: liveProduct.name,
+          description: liveProduct.description,
+          type: "normal"
+        },
+        customer: customerPayload,
+        status: "Pending",
+        createdAt: serverTimestamp()
+      };
+
+      state.isSubmittingOrder = true;
+      dom.submitOrderBtn.disabled = true;
+      dom.submitOrderBtn.textContent = "Submitting Order...";
+      setOrderMessage("", "");
+
+      try {
+        const ordersRef = ref(database, ORDERS_PATH);
+        const newOrderRef = push(ordersRef);
+        await set(newOrderRef, orderPayload);
+
+        dom.orderFormFields.style.display = "none";
+        dom.submitOrderBtn.style.display = "none";
+        dom.cancelOrderBtn.textContent = "Close";
+        setOrderMessage(
+          "success",
+          `Your order for ${liveProduct.name} has been submitted successfully. Reference ID: ${newOrderRef.key}`
+        );
+      } catch (error) {
+        console.error("Order submission failed:", error);
+        setOrderMessage(
+          "error",
+          "We could not submit your order right now. Please check your connection and try again."
+        );
+        dom.submitOrderBtn.disabled = false;
+        dom.submitOrderBtn.textContent = "Submit Order";
+      } finally {
+        state.isSubmittingOrder = false;
+      }
+    }
+
+    // =========================================================================
+    // FIREBASE LISTENERS
+    // =========================================================================
+
+    function initializeFirebaseListeners() {
+      // Connection state listener
+      const connectedRef = ref(database, ".info/connected");
+      onValue(
+        connectedRef,
+        (snapshot) => {
+          const isConnected = snapshot.val() === true;
+          dom.connectionBadge.classList.remove("connected", "disconnected");
+          if (isConnected) {
+            dom.connectionBadge.classList.add("connected");
+            dom.connectionText.textContent = "Live";
+          } else {
+            dom.connectionBadge.classList.add("disconnected");
+            dom.connectionText.textContent = "Offline";
+          }
+        },
+        () => {
+          dom.connectionBadge.classList.remove("connected");
+          dom.connectionBadge.classList.add("disconnected");
+          dom.connectionText.textContent = "Offline";
+        }
+      );
+
+      // Public products listener (reads strictly from publicProducts/)
+      const publicProductsRef = ref(database, PUBLIC_PRODUCTS_PATH);
+      onValue(
+        publicProductsRef,
+        (snapshot) => {
+          dom.catalogueErrorBanner.classList.remove("visible");
+          dom.catalogueErrorBanner.textContent = "";
+
+          const rawVal = snapshot.val();
+          const loadedProducts = [];
+          const nextMap = new Map();
+
+          if (rawVal && typeof rawVal === "object") {
+            for (const [productId, data] of Object.entries(rawVal)) {
+              const normalized = normalizeProduct(productId, data);
+              if (normalized) {
+                loadedProducts.push(normalized);
+                nextMap.set(productId, normalized);
+              }
+            }
+          }
+
+          // Sort newest first
+          loadedProducts.sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt));
+
+          state.products = loadedProducts;
+          state.productsMap = nextMap;
+          state.hasLoadedInitial = true;
+          renderCatalogue();
+        },
+        (error) => {
+          console.error("Failed to load publicProducts:", error);
+          state.hasLoadedInitial = true;
+          dom.loadingSkeletons.hidden = true;
+          dom.catalogueErrorBanner.textContent =
+            "Unable to load the product catalogue at the moment. Please check your internet connection or try again later.";
+          dom.catalogueErrorBanner.classList.add("visible");
+        }
+      );
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
+
+    dom.searchInput.addEventListener("input", (event) => {
+      updateSearchQuery(event.target.value);
+    });
+
+    dom.searchClearBtn.addEventListener("click", () => {
+      dom.searchInput.value = "";
+      updateSearchQuery("");
+      dom.searchInput.focus();
+    });
+
+    dom.resetSearchBtn.addEventListener("click", () => {
+      dom.searchInput.value = "";
+      updateSearchQuery("");
+      dom.searchInput.focus();
+    });
+
+    dom.closeViewerBtn.addEventListener("click", closeViewer);
+    dom.viewerPrevBtn.addEventListener("click", () => stepViewer(-1));
+    dom.viewerNextBtn.addEventListener("click", () => stepViewer(1));
+    dom.viewerModal.addEventListener("click", (event) => {
+      if (event.target === dom.viewerModal) closeViewer();
+    });
+
+    dom.closeOrderBtn.addEventListener("click", closeOrderModal);
+    dom.cancelOrderBtn.addEventListener("click", closeOrderModal);
+    dom.orderModal.addEventListener("click", (event) => {
+      if (event.target === dom.orderModal) closeOrderModal();
+    });
+    dom.orderForm.addEventListener("submit", handleOrderSubmit);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        if (dom.viewerModal.classList.contains("open")) {
+          closeViewer();
+        } else if (dom.orderModal.classList.contains("open")) {
+          closeOrderModal();
+        }
+      } else if (dom.viewerModal.classList.contains("open")) {
+        if (event.key === "ArrowLeft") stepViewer(-1);
+        if (event.key === "ArrowRight") stepViewer(1);
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      dom.backToTopBtn.classList.toggle("visible", window.scrollY > 360);
+    }, { passive: true });
+
+    dom.backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    initializeFirebaseListeners();
+  </script>
+</body>
+</html>
