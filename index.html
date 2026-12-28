@@ -362,28 +362,18 @@
       gap: 8px;
     }
 
-    .gallery-grid.count-1 {
-      grid-template-columns: 1fr;
-    }
-
-    .gallery-grid.count-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
+    .gallery-grid.count-1 { grid-template-columns: 1fr; }
+    .gallery-grid.count-2 { grid-template-columns: repeat(2, 1fr); }
     .gallery-grid.count-3 {
       grid-template-columns: 2fr 1fr;
       grid-template-rows: repeat(2, 1fr);
     }
-
     .gallery-grid.count-3 .gallery-tile:first-child {
       grid-row: 1 / span 2;
       aspect-ratio: 4 / 3;
       height: 100%;
     }
-
-    .gallery-grid.count-4 {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    .gallery-grid.count-4 { grid-template-columns: repeat(2, 1fr); }
 
     .gallery-tile {
       position: relative;
@@ -564,25 +554,16 @@
       outline-offset: 2px;
     }
 
-    .btn-block {
-      width: 100%;
-    }
+    .btn-block { width: 100%; }
 
     .btn-primary {
       background-color: var(--primary);
       color: #ffffff;
     }
 
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .btn-primary:active {
-      background-color: var(--primary-active);
-    }
-
+    .btn-primary:hover { background-color: var(--primary-hover); }
+    .btn-primary:active { background-color: var(--primary-active); }
     .btn-primary:disabled {
-      background-color: #93c5fd;
       background-color: #7dd3fc;
       cursor: not-allowed;
     }
@@ -593,9 +574,14 @@
       border-color: var(--border-strong);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background-color: var(--bg-surface);
       border-color: var(--text-muted);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     /* Empty & Loading States */
@@ -627,9 +613,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
     }
-.skeleton-grid[hidden] {
-  display: none;
-}
+    .skeleton-grid[hidden] { display: none; }
 
     .skeleton-card {
       border: 1px solid var(--border);
@@ -638,27 +622,10 @@
       background-color: var(--bg-card);
     }
 
-    .skeleton-block {
-      background-color: #e2e8f0;
-    }
-
-    .skeleton-media {
-      height: 210px;
-      width: 100%;
-    }
-
-    .skeleton-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .skeleton-line {
-      height: 14px;
-      border-radius: 6px;
-    }
-
+    .skeleton-block { background-color: #e2e8f0; }
+    .skeleton-media { height: 210px; width: 100%; }
+    .skeleton-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .skeleton-line { height: 14px; border-radius: 6px; }
     .skeleton-line.short { width: 45%; }
     .skeleton-line.title { height: 20px; width: 78%; }
     .skeleton-line.full { width: 100%; }
@@ -666,28 +633,26 @@
 
     /* Modals */
     .modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background-color: rgba(15, 23, 42, 0.72);
-  display: none;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 16px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-    .modal-backdrop.open {
-      display: flex;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-      .modal-dialog {
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
       background-color: var(--bg-page);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       width: 100%;
-      max-width: 720px;
+      max-width: 600px;
       max-height: calc(100dvh - 32px);
       margin: auto;
       display: flex;
@@ -713,26 +678,22 @@
       flex-shrink: 0;
     }
 
-    .viewer-dialog .modal-header {
-      border-bottom-color: #334155;
-    }
+    .viewer-dialog .modal-header { border-bottom-color: #334155; }
 
     .modal-title {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       line-height: 1.3;
     }
 
     .modal-subtitle {
       margin: 6px 0 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
     }
 
-    .viewer-dialog .modal-subtitle {
-      color: #cbd5e1;
-    }
+    .viewer-dialog .modal-subtitle { color: #cbd5e1; }
 
     .modal-close-btn {
       width: 36px;
@@ -766,7 +727,7 @@
     }
 
     .modal-body {
-      padding: 22px 24px;
+      padding: 24px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       flex: 1 1 auto;
@@ -786,24 +747,9 @@
       overflow: hidden;
     }
 
-    .viewer-stage img {
-      max-width: 100%;
-      max-height: 68vh;
-      object-fit: contain;
-    }
-
-    .viewer-stage video {
-      width: 100%;
-      max-height: 68vh;
-      background-color: #000000;
-    }
-
-    .viewer-stage iframe {
-      width: 100%;
-      height: min(65vh, 520px);
-      border: 0;
-      background-color: #000000;
-    }
+    .viewer-stage img { max-width: 100%; max-height: 68vh; object-fit: contain; }
+    .viewer-stage video { width: 100%; max-height: 68vh; background-color: #000000; }
+    .viewer-stage iframe { width: 100%; height: min(65vh, 520px); border: 0; background-color: #000000; }
 
     .viewer-nav {
       display: flex;
@@ -819,7 +765,7 @@
       font-weight: 500;
     }
 
-    /* Order Form */
+    /* Single-Field Stepper Order Form */
     #orderForm {
       display: flex;
       flex-direction: column;
@@ -827,96 +773,119 @@
       min-height: 0;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      align-items: start;
+    .stepper-progress-wrap {
+      margin-bottom: 22px;
     }
 
-    .form-group {
+    .stepper-progress-meta {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group.full-width {
-      grid-column: 1 / -1;
-    }
-
-    .form-label {
-      font-size: 0.88rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
       font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .stepper-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--border);
+      overflow: hidden;
+    }
+
+    .stepper-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.24s ease;
+    }
+
+    .step-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+    }
+
+    .step-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background-color: var(--primary-soft);
+      color: var(--primary-active);
+    }
+
+    .step-tag.optional {
+      background-color: #e2e8f0;
+      color: var(--text-secondary);
+    }
+
+    .step-heading {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 700;
       color: var(--text-main);
+      line-height: 1.25;
     }
 
-    .required-mark {
-      color: var(--danger);
-      margin-left: 2px;
-    }
-
-    .optional-mark {
-      font-weight: 400;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      margin-left: 4px;
+    .step-description {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
     }
 
     .form-control {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
+      padding: 13px 14px;
+      border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background-color: var(--bg-page);
       color: var(--text-main);
-      font-size: 0.94rem;
+      font-size: 1rem;
       transition: border-color var(--transition), box-shadow var(--transition);
     }
 
     .form-control:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      box-shadow: 0 0 0 4px var(--primary-soft);
     }
 
     textarea.form-control {
-      min-height: 86px;
+      min-height: 124px;
       resize: vertical;
     }
 
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-surface);
-      font-size: 0.92rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      accent-color: var(--primary);
+    .step-hint {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
     .form-message {
       display: none;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       margin-bottom: 16px;
       border: 1px solid transparent;
     }
 
-    .form-message.visible {
-      display: block;
-    }
+    .form-message.visible { display: block; }
 
     .form-message.error {
       background-color: var(--danger-bg);
@@ -933,12 +902,18 @@
     .modal-footer {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       gap: 12px;
       padding: 16px 24px;
       border-top: 1px solid var(--border);
       background-color: var(--bg-surface);
       flex-shrink: 0;
+    }
+
+    .footer-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     /* Footer */
@@ -983,9 +958,7 @@
       transition: background-color var(--transition), border-color var(--transition), color var(--transition);
     }
 
-    .back-to-top.visible {
-      display: flex;
-    }
+    .back-to-top.visible { display: flex; }
 
     .back-to-top:hover,
     .back-to-top:focus-visible {
@@ -1016,47 +989,19 @@
     }
 
     @media (max-width: 680px) {
-      .nav-links {
-        display: none;
-      }
-
-      .products-grid,
-      .skeleton-grid,
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .catalogue-hero {
-        padding: 28px 0 22px;
-      }
-
-      .modal-backdrop {
-        padding: 10px;
-      }
-
-      .modal-dialog {
-        max-height: calc(100dvh - 20px);
-      }
-
-      .modal-header,
-      .modal-body,
-      .modal-footer {
-        padding: 14px 16px;
-      }
-
-      .modal-footer {
-        flex-direction: column-reverse;
-      }
-
-      .modal-footer .btn {
-        width: 100%;
-      }
-
-      .viewer-nav {
-        flex-wrap: wrap;
-      }
+      .nav-links { display: none; }
+      .products-grid, .skeleton-grid { grid-template-columns: 1fr; }
+      .catalogue-hero { padding: 28px 0 22px; }
+      .modal-backdrop { padding: 10px; }
+      .modal-dialog { max-height: calc(100dvh - 20px); }
+      .modal-header, .modal-body, .modal-footer { padding: 14px 16px; }
+      .step-card { padding: 18px 16px; }
+      .step-heading { font-size: 1.18rem; }
+      .modal-footer { flex-direction: column-reverse; align-items: stretch; }
+      .footer-nav-group { width: 100%; }
+      .modal-footer .btn { flex: 1; width: 100%; }
+      .viewer-nav { flex-wrap: wrap; }
     }
-
   </style>
 </head>
 <body>
@@ -1227,7 +1172,7 @@
     </div>
   </div>
 
-  <!-- Customer Order Modal -->
+  <!-- Customer Order Modal (One Field at a Time) -->
   <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -1247,83 +1192,43 @@
         <div class="modal-body">
           <div class="form-message" id="orderFormMessage" role="alert" aria-live="polite"></div>
 
-          <div class="form-grid" id="orderFormFields">
-            <div class="form-group">
-              <label class="form-label" for="businessName">Business name<span class="required-mark">*</span></label>
-              <input class="form-control" type="text" id="businessName" name="businessName" maxlength="120" required />
+          <div id="orderStepperContainer">
+            <div class="stepper-progress-wrap">
+              <div class="stepper-progress-meta">
+                <span id="stepCounterText">Step 1 of 13</span>
+                <span id="stepPercentText">8%</span>
+              </div>
+              <div class="stepper-track" aria-hidden="true">
+                <div class="stepper-fill" id="stepperFill"></div>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="businessAddress">Business address<span class="required-mark">*</span></label>
-              <input class="form-control" type="text" id="businessAddress" name="businessAddress" maxlength="250" required />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="services">Business services or products<span class="required-mark">*</span></label>
-              <input class="form-control" type="text" id="services" name="services" maxlength="200" required />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="specifications">Individual item size or specifications<span class="required-mark">*</span></label>
-              <input class="form-control" type="text" id="specifications" name="specifications" maxlength="200" required />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="quantity">Total number of copies or quantity<span class="required-mark">*</span></label>
-              <input class="form-control" type="number" id="quantity" name="quantity" min="1" max="1000000" step="1" required />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="designTheme">Preferred design theme<span class="required-mark">*</span></label>
-              <input class="form-control" type="text" id="designTheme" name="designTheme" maxlength="160" required />
-            </div>
-
-            <div class="form-group full-width">
-              <label class="form-label" for="businessDescription">Short business description<span class="required-mark">*</span></label>
-              <textarea class="form-control" id="businessDescription" name="businessDescription" maxlength="600" required></textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="contact">Business contact number<span class="required-mark">*</span></label>
-              <input class="form-control" type="tel" id="contact" name="contact" maxlength="40" required />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="email">Business email<span class="required-mark">*</span></label>
-              <input class="form-control" type="email" id="email" name="email" maxlength="150" required />
-            </div>
-
-            <div class="form-group full-width">
-              <label class="form-label" for="website">Business website<span class="optional-mark">(optional)</span></label>
-              <input class="form-control" type="url" id="website" name="website" maxlength="250" placeholder="https://example.com" />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="deliveryLocation">Delivery location<span class="required-mark">*</span></label>
-              <input class="form-control" type="text" id="deliveryLocation" name="deliveryLocation" maxlength="250" required />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="deliveryContact">Delivery contact<span class="required-mark">*</span></label>
-              <input class="form-control" type="tel" id="deliveryContact" name="deliveryContact" maxlength="60" required />
-            </div>
-
-            <div class="form-group full-width">
-              <label class="form-label" for="additionalInstructions">Additional instructions<span class="optional-mark">(optional)</span></label>
-              <textarea class="form-control" id="additionalInstructions" name="additionalInstructions" maxlength="1000" placeholder="Any extra notes, deadlines, or delivery preferences..."></textarea>
+            <div class="step-card">
+              <div class="step-badge-row">
+                <span class="step-tag" id="stepRequiredBadge">Required</span>
+              </div>
+              <h3 class="step-heading" id="stepHeading"></h3>
+              <p class="step-description" id="stepDescription"></p>
+              <div id="stepInputMount"></div>
+              <div class="step-hint" id="stepHint"></div>
             </div>
           </div>
         </div>
 
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" id="cancelOrderBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="submitOrderBtn">Submit Order</button>
+          <div class="footer-nav-group">
+            <button type="button" class="btn btn-secondary" id="prevStepBtn">Previous</button>
+            <button type="button" class="btn btn-primary" id="nextStepBtn">Next</button>
+            <button type="submit" class="btn btn-primary" id="submitOrderBtn" style="display: none;">Submit Order</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
+
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import {
       getDatabase,
       ref,
@@ -1333,7 +1238,6 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
-    // Exact supplied Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyBLNbyiUjs4OH3vRbQX9uhqRcLWwTISuVQ",
       authDomain: "working-e9c52.firebaseapp.com",
@@ -1345,15 +1249,146 @@
       measurementId: "G-NDJ57G65B5"
     };
 
-    // Initialize Firebase once
     const app = initializeApp(firebaseConfig);
     const database = getDatabase(app);
 
-    // Database path constants (must match ADMIN.HTML in Stage 2)
     const PUBLIC_PRODUCTS_PATH = "publicProducts";
     const ORDERS_PATH = "orders";
 
-    // Application state
+    const ORDER_STEPS = [
+      {
+        key: "businessName",
+        heading: "Business or brand name",
+        description: "Enter your business name or brand name here as it should appear on your order.",
+        placeholder: "e.g., BeOneIII Prints or Apex Studio",
+        inputType: "text",
+        maxLength: 120,
+        required: true,
+        hint: "Press Enter to continue or click Next."
+      },
+      {
+        key: "businessAddress",
+        heading: "Business address",
+        description: "Where is your business or office located?",
+        placeholder: "e.g., 14 Allen Avenue, Ikeja, Lagos",
+        inputType: "text",
+        maxLength: 250,
+        required: true,
+        hint: "Include street, area, and city."
+      },
+      {
+        key: "services",
+        heading: "Business services or products",
+        description: "Briefly list the main services or products your business offers.",
+        placeholder: "e.g., Custom branding, packaging, retail goods",
+        inputType: "text",
+        maxLength: 200,
+        required: true,
+        hint: "This helps us match the style to your industry."
+      },
+      {
+        key: "specifications",
+        heading: "Item size or specifications",
+        description: "Enter the dimensions, finish, material, or format for each item.",
+        placeholder: "e.g., A4 glossy, 85x55mm matte, 300gsm",
+        inputType: "text",
+        maxLength: 200,
+        required: true,
+        hint: "If you are unsure, write what you have in mind."
+      },
+      {
+        key: "quantity",
+        heading: "Total quantity or copies",
+        description: "How many units or copies would you like to order?",
+        placeholder: "e.g., 100",
+        inputType: "number",
+        min: 1,
+        max: 1000000,
+        required: true,
+        hint: "Enter a whole number of at least 1."
+      },
+      {
+        key: "designTheme",
+        heading: "Preferred design theme",
+        description: "Share your preferred colors, mood, or visual direction.",
+        placeholder: "e.g., Clean minimalist, royal blue & gold",
+        inputType: "text",
+        maxLength: 160,
+        required: true,
+        hint: "You can also mention any brand guidelines."
+      },
+      {
+        key: "businessDescription",
+        heading: "Short business description",
+        description: "Tell us a little more about what your business does and who your customers are.",
+        placeholder: "Describe your business in 1–3 sentences...",
+        inputType: "textarea",
+        maxLength: 600,
+        required: true,
+        hint: "Use Next below when you are finished."
+      },
+      {
+        key: "contact",
+        heading: "Business contact number",
+        description: "Enter a phone or WhatsApp number we can reach you on.",
+        placeholder: "e.g., +234 800 000 0000",
+        inputType: "tel",
+        maxLength: 40,
+        required: true,
+        hint: "Used for order confirmation and proofs."
+      },
+      {
+        key: "email",
+        heading: "Business email address",
+        description: "Where should we send your order summary and updates?",
+        placeholder: "e.g., orders@yourbusiness.com",
+        inputType: "email",
+        maxLength: 150,
+        required: true,
+        hint: "Must be a valid email address."
+      },
+      {
+        key: "website",
+        heading: "Business website",
+        description: "If your business has a website or social link, paste it here.",
+        placeholder: "https://example.com",
+        inputType: "url",
+        maxLength: 250,
+        required: false,
+        hint: "Optional — click Next to skip if you do not have one."
+      },
+      {
+        key: "deliveryLocation",
+        heading: "Delivery location",
+        description: "Where should the completed order be delivered?",
+        placeholder: "e.g., Lekki Phase 1, Lagos",
+        inputType: "text",
+        maxLength: 250,
+        required: true,
+        hint: "Can match your business address or a different drop-off point."
+      },
+      {
+        key: "deliveryContact",
+        heading: "Delivery contact number",
+        description: "Who should the dispatch rider call upon arrival?",
+        placeholder: "e.g., +234 801 000 0000",
+        inputType: "tel",
+        maxLength: 60,
+        required: true,
+        hint: "Include a direct phone number."
+      },
+      {
+        key: "additionalInstructions",
+        heading: "Additional instructions",
+        description: "Any deadlines, packaging notes, or special requests for our team?",
+        placeholder: "Any extra notes, deadlines, or delivery preferences...",
+        inputType: "textarea",
+        maxLength: 1000,
+        required: false,
+        hint: "Optional — click Submit Order when ready."
+      }
+    ];
+
     const state = {
       products: [],
       productsMap: new Map(),
@@ -1361,6 +1396,8 @@
       searchQuery: "",
       activeOrderProduct: null,
       isSubmittingOrder: false,
+      orderStepIndex: 0,
+      orderAnswers: {},
       viewer: {
         productName: "",
         visuals: [],
@@ -1369,7 +1406,6 @@
       }
     };
 
-    // DOM references
     const dom = {
       connectionBadge: document.getElementById("connectionBadge"),
       connectionText: document.getElementById("connectionText"),
@@ -1400,8 +1436,18 @@
       orderModalTitle: document.getElementById("orderModalTitle"),
       orderModalSubtitle: document.getElementById("orderModalSubtitle"),
       orderForm: document.getElementById("orderForm"),
-      orderFormFields: document.getElementById("orderFormFields"),
+      orderStepperContainer: document.getElementById("orderStepperContainer"),
+      stepCounterText: document.getElementById("stepCounterText"),
+      stepPercentText: document.getElementById("stepPercentText"),
+      stepperFill: document.getElementById("stepperFill"),
+      stepRequiredBadge: document.getElementById("stepRequiredBadge"),
+      stepHeading: document.getElementById("stepHeading"),
+      stepDescription: document.getElementById("stepDescription"),
+      stepInputMount: document.getElementById("stepInputMount"),
+      stepHint: document.getElementById("stepHint"),
       orderFormMessage: document.getElementById("orderFormMessage"),
+      prevStepBtn: document.getElementById("prevStepBtn"),
+      nextStepBtn: document.getElementById("nextStepBtn"),
       submitOrderBtn: document.getElementById("submitOrderBtn"),
       cancelOrderBtn: document.getElementById("cancelOrderBtn"),
       closeOrderBtn: document.getElementById("closeOrderBtn")
@@ -1438,18 +1484,14 @@
       ];
       for (const pattern of patterns) {
         const match = url.match(pattern);
-        if (match && match[1]) {
-          return match[1];
-        }
+        if (match && match[1]) return match[1];
       }
       return null;
     }
 
     function resolveMediaSource(visual) {
       const safeUrl = sanitizeSafeUrl(visual.url);
-      if (!safeUrl) {
-        return { kind: "invalid", src: "" };
-      }
+      if (!safeUrl) return { kind: "invalid", src: "" };
 
       const driveId = extractGoogleDriveFileId(safeUrl);
       if (visual.type === "video") {
@@ -1462,7 +1504,6 @@
         return { kind: "video", src: safeUrl };
       }
 
-      // Default to image
       if (driveId) {
         return {
           kind: "image",
@@ -1475,10 +1516,7 @@
 
     function normalizeVisuals(rawVisuals) {
       if (!rawVisuals || typeof rawVisuals !== "object") return [];
-      const list = Array.isArray(rawVisuals)
-        ? rawVisuals
-        : Object.values(rawVisuals);
-
+      const list = Array.isArray(rawVisuals) ? rawVisuals : Object.values(rawVisuals);
       return list
         .filter((item) => item && typeof item === "object" && typeof item.url === "string" && item.url.trim())
         .map((item, idx) => ({
@@ -1598,10 +1636,7 @@
           tileBtn.appendChild(moreOverlay);
         }
 
-        tileBtn.addEventListener("click", () => {
-          openViewer(product, i, tileBtn);
-        });
-
+        tileBtn.addEventListener("click", () => openViewer(product, i, tileBtn));
         grid.appendChild(tileBtn);
       }
 
@@ -1612,12 +1647,9 @@
     // =========================================================================
     // CATALOGUE RENDERING & SEARCH
     // =========================================================================
-
     function formatPrice(price) {
       if (price === null || price === undefined || price === "") return "";
-      if (typeof price === "number" && Number.isFinite(price)) {
-        return String(price);
-      }
+      if (typeof price === "number" && Number.isFinite(price)) return String(price);
       return String(price).trim();
     }
 
@@ -1646,11 +1678,8 @@
       const card = document.createElement("article");
       card.className = "product-card";
       card.dataset.productId = product.id;
-
-      // Gallery
       card.appendChild(buildGalleryElement(product));
 
-      // Body
       const body = document.createElement("div");
       body.className = "card-body";
 
@@ -1682,7 +1711,6 @@
       body.appendChild(description);
       card.appendChild(body);
 
-      // Footer action
       const footer = document.createElement("div");
       footer.className = "card-footer";
 
@@ -1724,13 +1752,7 @@
       if (!query) return state.products;
 
       return state.products.filter((product) => {
-        const haystack = [
-          product.name,
-          product.description,
-          product.keywords
-        ]
-          .join(" ")
-          .toLowerCase();
+        const haystack = [product.name, product.description, product.keywords].join(" ").toLowerCase();
         return haystack.includes(query);
       });
     }
@@ -1862,7 +1884,7 @@
     function closeViewer() {
       if (!dom.viewerModal.classList.contains("open")) return;
       dom.viewerModal.classList.remove("open");
-      dom.viewerStage.innerHTML = ""; // Stop video playback
+      dom.viewerStage.innerHTML = "";
       document.body.style.overflow = "";
       if (state.viewer.lastFocusedElement && typeof state.viewer.lastFocusedElement.focus === "function") {
         state.viewer.lastFocusedElement.focus();
@@ -1878,7 +1900,7 @@
     }
 
     // =========================================================================
-    // ORDER MODAL & SUBMISSION
+    // SINGLE-FIELD STEPPER ORDER MODAL & SUBMISSION
     // =========================================================================
 
     function setOrderMessage(type, text) {
@@ -1891,25 +1913,161 @@
       dom.orderFormMessage.className = `form-message visible ${type}`;
     }
 
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function saveCurrentStepInput() {
+      const step = ORDER_STEPS[state.orderStepIndex];
+      const fieldEl = document.getElementById("stepFieldInput");
+      if (!step || !fieldEl) return;
+      state.orderAnswers[step.key] = fieldEl.value;
+    }
+
+    function validateStep(stepIndex) {
+      const step = ORDER_STEPS[stepIndex];
+      if (!step) return { ok: false, message: "Invalid step." };
+
+      const raw = String(state.orderAnswers[step.key] ?? "").trim();
+
+      if (step.required && !raw) {
+        return { ok: false, message: `Please enter ${step.heading.toLowerCase()} before continuing.` };
+      }
+
+      if (step.key === "quantity") {
+        const qty = Number(raw);
+        if (!Number.isInteger(qty) || qty < 1) {
+          return { ok: false, message: "Please enter a valid whole number quantity of at least 1." };
+        }
+      }
+
+      if (step.key === "email" && !isValidEmail(raw)) {
+        return { ok: false, message: "Please enter a valid business email address." };
+      }
+
+      if (step.key === "website" && raw && !sanitizeSafeUrl(raw)) {
+        return {
+          ok: false,
+          message: "Please enter a valid website starting with https:// or http://, or leave it blank."
+        };
+      }
+
+      return { ok: true, message: "" };
+    }
+
+    function renderOrderStep() {
+      const total = ORDER_STEPS.length;
+      const index = state.orderStepIndex;
+      const step = ORDER_STEPS[index];
+      const pct = Math.round(((index + 1) / total) * 100);
+
+      dom.stepCounterText.textContent = `Step ${index + 1} of ${total}`;
+      dom.stepPercentText.textContent = `${pct}%`;
+      dom.stepperFill.style.width = `${pct}%`;
+
+      dom.stepRequiredBadge.textContent = step.required ? "Required" : "Optional";
+      dom.stepRequiredBadge.classList.toggle("optional", !step.required);
+
+      dom.stepHeading.textContent = step.heading;
+      dom.stepDescription.textContent = step.description;
+      dom.stepHint.textContent = step.hint || "";
+
+      dom.stepInputMount.innerHTML = "";
+      const isTextarea = step.inputType === "textarea";
+      const input = document.createElement(isTextarea ? "textarea" : "input");
+      input.id = "stepFieldInput";
+      input.name = step.key;
+      input.className = "form-control";
+      input.placeholder = step.placeholder || "";
+      input.maxLength = step.maxLength || 500;
+
+      if (!isTextarea) {
+        input.type = step.inputType;
+        if (step.inputType === "number") {
+          input.min = String(step.min ?? 1);
+          input.max = String(step.max ?? 1000000);
+          input.step = "1";
+        }
+      }
+
+      input.value = String(state.orderAnswers[step.key] ?? "");
+
+      input.addEventListener("input", () => {
+        state.orderAnswers[step.key] = input.value;
+        if (dom.orderFormMessage.classList.contains("error")) {
+          setOrderMessage("", "");
+        }
+      });
+
+      if (!isTextarea) {
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            if (index < total - 1) {
+              goToNextStep();
+            } else {
+              dom.orderForm.requestSubmit();
+            }
+          }
+        });
+      }
+
+      dom.stepInputMount.appendChild(input);
+
+      const isFirst = index === 0;
+      const isLast = index === total - 1;
+
+      dom.prevStepBtn.disabled = isFirst;
+      dom.nextStepBtn.style.display = isLast ? "none" : "inline-flex";
+      dom.submitOrderBtn.style.display = isLast ? "inline-flex" : "none";
+
+      requestAnimationFrame(() => input.focus());
+    }
+
+    function goToNextStep() {
+      saveCurrentStepInput();
+      const check = validateStep(state.orderStepIndex);
+      if (!check.ok) {
+        setOrderMessage("error", check.message);
+        document.getElementById("stepFieldInput")?.focus();
+        return;
+      }
+      setOrderMessage("", "");
+      if (state.orderStepIndex < ORDER_STEPS.length - 1) {
+        state.orderStepIndex += 1;
+        renderOrderStep();
+      }
+    }
+
+    function goToPrevStep() {
+      saveCurrentStepInput();
+      setOrderMessage("", "");
+      if (state.orderStepIndex > 0) {
+        state.orderStepIndex -= 1;
+        renderOrderStep();
+      }
+    }
+
     function openOrderModal(product) {
       if (!product || product.type !== "normal") return;
       state.activeOrderProduct = product;
       state.isSubmittingOrder = false;
+      state.orderStepIndex = 0;
+      state.orderAnswers = {};
 
-      dom.orderForm.reset();
-      dom.orderFormFields.style.display = "grid";
-      dom.submitOrderBtn.style.display = "inline-flex";
+      dom.orderStepperContainer.style.display = "block";
+      dom.prevStepBtn.style.display = "inline-flex";
       dom.submitOrderBtn.disabled = false;
       dom.submitOrderBtn.textContent = "Submit Order";
       dom.cancelOrderBtn.textContent = "Cancel";
       setOrderMessage("", "");
 
       dom.orderModalTitle.textContent = `Order: ${product.name}`;
-      dom.orderModalSubtitle.textContent = `You are ordering ${product.name}. Please provide the information below so we can process your request.`;
+      dom.orderModalSubtitle.textContent = `Answer one question at a time for ${product.name}.`;
 
       dom.orderModal.classList.add("open");
       document.body.style.overflow = "hidden";
-      document.getElementById("businessName").focus();
+      renderOrderStep();
     }
 
     function closeOrderModal() {
@@ -1919,13 +2077,11 @@
       state.activeOrderProduct = null;
     }
 
-    function isValidEmail(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
-
     async function handleOrderSubmit(event) {
       event.preventDefault();
       if (state.isSubmittingOrder) return;
+
+      saveCurrentStepInput();
 
       const selected = state.activeOrderProduct;
       if (!selected) {
@@ -1933,7 +2089,6 @@
         return;
       }
 
-      // Verify product is still available in live publicProducts state
       const liveProduct = state.productsMap.get(selected.id);
       if (!liveProduct || liveProduct.type !== "normal") {
         setOrderMessage(
@@ -1943,17 +2098,26 @@
         return;
       }
 
-      const formData = new FormData(dom.orderForm);
-      const getText = (key) => String(formData.get(key) || "").trim();
+      // Validate all required steps so nothing is missed if submitted directly
+      for (let i = 0; i < ORDER_STEPS.length; i++) {
+        const check = validateStep(i);
+        if (!check.ok) {
+          state.orderStepIndex = i;
+          renderOrderStep();
+          setOrderMessage("error", check.message);
+          return;
+        }
+      }
+
+      const getText = (key) => String(state.orderAnswers[key] || "").trim();
 
       const businessName = getText("businessName");
       const businessAddress = getText("businessAddress");
       const services = getText("services");
       const specifications = getText("specifications");
-      const quantityRaw = getText("quantity");
-      const quantity = Number(quantityRaw);
-      const businessDescription = getText("businessDescription");
+      const quantity = Number(getText("quantity"));
       const designTheme = getText("designTheme");
+      const businessDescription = getText("businessDescription");
       const contact = getText("contact");
       const email = getText("email");
       const website = getText("website");
@@ -1961,40 +2125,6 @@
       const deliveryContact = getText("deliveryContact");
       const additionalInstructions = getText("additionalInstructions");
 
-      // Required field validation
-      if (
-        !businessName ||
-        !businessAddress ||
-        !services ||
-        !specifications ||
-        !quantityRaw ||
-        !businessDescription ||
-        !designTheme ||
-        !contact ||
-        !email ||
-        !deliveryLocation ||
-        !deliveryContact
-      ) {
-        setOrderMessage("error", "Please fill in all required fields marked with *.");
-        return;
-      }
-
-      if (!Number.isInteger(quantity) || quantity < 1) {
-        setOrderMessage("error", "Please enter a valid whole number quantity of at least 1.");
-        return;
-      }
-
-      if (!isValidEmail(email)) {
-        setOrderMessage("error", "Please enter a valid business email address.");
-        return;
-      }
-
-      if (website && !sanitizeSafeUrl(website)) {
-        setOrderMessage("error", "Please enter a valid website URL starting with https:// or http://, or leave it empty.");
-        return;
-      }
-
-      // Build agreed customer object (must match Firebase Security Rules)
       const customerPayload = {
         businessName,
         businessAddress,
@@ -2037,7 +2167,9 @@
         const newOrderRef = push(ordersRef);
         await set(newOrderRef, orderPayload);
 
-        dom.orderFormFields.style.display = "none";
+        dom.orderStepperContainer.style.display = "none";
+        dom.prevStepBtn.style.display = "none";
+        dom.nextStepBtn.style.display = "none";
         dom.submitOrderBtn.style.display = "none";
         dom.cancelOrderBtn.textContent = "Close";
         setOrderMessage(
@@ -2060,9 +2192,7 @@
     // =========================================================================
     // FIREBASE LISTENERS
     // =========================================================================
-
     function initializeFirebaseListeners() {
-      // Connection state listener
       const connectedRef = ref(database, ".info/connected");
       onValue(
         connectedRef,
@@ -2084,7 +2214,6 @@
         }
       );
 
-      // Public products listener (reads strictly from publicProducts/)
       const publicProductsRef = ref(database, PUBLIC_PRODUCTS_PATH);
       onValue(
         publicProductsRef,
@@ -2106,7 +2235,6 @@
             }
           }
 
-          // Sort newest first
           loadedProducts.sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt));
 
           state.products = loadedProducts;
@@ -2129,16 +2257,12 @@
     // EVENT BINDINGS
     // =========================================================================
 
-    dom.searchInput.addEventListener("input", (event) => {
-      updateSearchQuery(event.target.value);
-    });
-
+    dom.searchInput.addEventListener("input", (event) => updateSearchQuery(event.target.value));
     dom.searchClearBtn.addEventListener("click", () => {
       dom.searchInput.value = "";
       updateSearchQuery("");
       dom.searchInput.focus();
     });
-
     dom.resetSearchBtn.addEventListener("click", () => {
       dom.searchInput.value = "";
       updateSearchQuery("");
@@ -2154,6 +2278,8 @@
 
     dom.closeOrderBtn.addEventListener("click", closeOrderModal);
     dom.cancelOrderBtn.addEventListener("click", closeOrderModal);
+    dom.prevStepBtn.addEventListener("click", goToPrevStep);
+    dom.nextStepBtn.addEventListener("click", goToNextStep);
     dom.orderModal.addEventListener("click", (event) => {
       if (event.target === dom.orderModal) closeOrderModal();
     });
