@@ -32,13 +32,8 @@
       --transition: 0.18s ease;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -49,19 +44,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, textarea, select {
-      font: inherit;
-    }
-
-    img, video {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    button, input, textarea, select { font: inherit; }
+    img, video { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
 
     .container {
       width: 100%;
@@ -89,539 +74,197 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background-color: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1.05rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      letter-spacing: -0.02em;
+      width: 40px; height: 40px; border-radius: 10px;
+      background-color: var(--primary); color: #ffffff;
+      font-weight: 700; font-size: 1.05rem;
+      display: grid; place-items: center; flex-shrink: 0; letter-spacing: -0.02em;
     }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name { font-size: 1.125rem; font-weight: 700; color: var(--text-main); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-tagline { font-size: 0.78rem; color: var(--text-muted); line-height: 1.2; }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .brand-name {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-tagline {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.2;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .nav-links a {
-      transition: color var(--transition);
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--primary);
-      outline: none;
-    }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; font-weight: 500; color: var(--text-secondary); margin-right: 4px; }
+    .nav-links a { transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--primary); outline: none; }
 
     .connection-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background-color: var(--bg-surface);
-      color: var(--text-secondary);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+      border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background-color: var(--bg-surface);
+      color: var(--text-secondary); white-space: nowrap;
+    }
+    .connection-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--warning); flex-shrink: 0; }
+    .connection-badge.connected { border-color: #a7f3d0; background-color: var(--success-bg); color: var(--success); }
+    .connection-badge.connected .connection-dot { background-color: var(--success); }
+    .connection-badge.disconnected { border-color: #fecaca; background-color: var(--danger-bg); color: var(--danger); }
+    .connection-badge.disconnected .connection-dot { background-color: var(--danger); }
+
+    /* Gear Settings Button */
+    .settings-icon-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background-color: var(--bg-surface);
+      color: var(--text-secondary); cursor: pointer; display: grid; place-items: center;
+      flex-shrink: 0; transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform 0.25s ease;
+    }
+    .settings-icon-btn:hover, .settings-icon-btn:focus-visible {
+      background-color: var(--primary-soft); border-color: var(--primary);
+      color: var(--primary-active); outline: none; transform: rotate(24deg);
     }
 
-    .connection-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--warning);
-      flex-shrink: 0;
-    }
-
-    .connection-badge.connected {
-      border-color: #a7f3d0;
-      background-color: var(--success-bg);
-      color: var(--success);
-    }
-
-    .connection-badge.connected .connection-dot {
-      background-color: var(--success);
-    }
-
-    .connection-badge.disconnected {
-      border-color: #fecaca;
-      background-color: var(--danger-bg);
-      color: var(--danger);
-    }
-
-    .connection-badge.disconnected .connection-dot {
-      background-color: var(--danger);
-    }
-
-    /* Hero / Search Section */
-    .catalogue-hero {
-      padding: 40px 0 28px;
-      border-bottom: 1px solid var(--border);
+    /* One-time Gear Tip Popup */
+    .tip-popover {
+      position: fixed;
+      top: 76px;
+      right: 20px;
+      z-index: 90;
+      width: min(340px, calc(100vw - 24px));
       background-color: var(--bg-page);
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .hero-title {
-      margin: 0 0 10px;
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
-      line-height: 1.18;
-    }
-
-    .hero-subtitle {
-      margin: 0 0 24px;
-      font-size: 1rem;
-      color: var(--text-secondary);
-      max-width: 620px;
-    }
-
-    .search-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .search-input-group {
-      position: relative;
-      flex: 1 1 300px;
-      max-width: 560px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 18px;
-      height: 18px;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      height: 46px;
-      padding: 0 42px 0 42px;
       border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+      padding: 16px;
+      display: none;
+      animation: tipSlideIn 0.22s ease;
+    }
+    .tip-popover.visible { display: block; }
+    @keyframes tipSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tip-illustration {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-size: 0.96rem;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .tip-title { margin: 0 0 4px; font-size: 0.98rem; font-weight: 700; color: var(--text-main); }
+    .tip-desc { margin: 0 0 14px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.45; }
+    .tip-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .tip-actions .btn { min-height: 36px; padding: 6px 12px; font-size: 0.84rem; }
+
+    /* Hero / Search */
+    .catalogue-hero { padding: 40px 0 28px; border-bottom: 1px solid var(--border); background-color: var(--bg-page); }
+    .hero-content { max-width: 760px; }
+    .hero-title { margin: 0 0 10px; font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.025em; color: var(--text-main); line-height: 1.18; }
+    .hero-subtitle { margin: 0 0 24px; font-size: 1rem; color: var(--text-secondary); max-width: 620px; }
+    .search-bar-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .search-input-group { position: relative; flex: 1 1 300px; max-width: 560px; }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-muted); pointer-events: none; }
+    .search-input {
+      width: 100%; height: 46px; padding: 0 42px;
+      border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      background-color: var(--bg-page); color: var(--text-main); font-size: 0.96rem;
       transition: border-color var(--transition), box-shadow var(--transition);
     }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
-
+    .search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
     .search-clear-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      border: none;
-      border-radius: 50%;
-      background-color: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 28px; height: 28px; border: none; border-radius: 50%;
+      background-color: transparent; color: var(--text-muted); cursor: pointer;
+      display: none; align-items: center; justify-content: center;
       transition: background-color var(--transition), color var(--transition);
     }
+    .search-clear-btn.visible { display: flex; }
+    .search-clear-btn:hover, .search-clear-btn:focus-visible { background-color: var(--bg-surface); color: var(--text-main); outline: none; }
+    .results-meta { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
 
-    .search-clear-btn.visible {
-      display: flex;
-    }
+    /* Catalogue */
+    .catalogue-section { padding: 36px 0 64px; min-height: 420px; }
+    .alert-banner { display: none; padding: 14px 16px; border-radius: var(--radius-md); margin-bottom: 24px; font-size: 0.92rem; border: 1px solid transparent; }
+    .alert-banner.visible { display: block; }
+    .alert-banner.error { background-color: var(--danger-bg); border-color: #fecaca; color: var(--danger); }
 
-    .search-clear-btn:hover,
-    .search-clear-btn:focus-visible {
-      background-color: var(--bg-surface);
-      color: var(--text-main);
-      outline: none;
-    }
-
-    .results-meta {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* Main Catalogue */
-    .catalogue-section {
-      padding: 36px 0 64px;
-      min-height: 420px;
-    }
-
-    .alert-banner {
-      display: none;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      margin-bottom: 24px;
-      font-size: 0.92rem;
-      border: 1px solid transparent;
-    }
-
-    .alert-banner.visible {
-      display: block;
-    }
-
-    .alert-banner.error {
-      background-color: var(--danger-bg);
-      border-color: #fecaca;
-      color: var(--danger);
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    /* Product Card */
+    .products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .product-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: border-color var(--transition), box-shadow var(--transition);
+      background-color: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm); transition: border-color var(--transition), box-shadow var(--transition);
     }
+    .product-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
 
-    .product-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-
-    .gallery-container {
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      gap: 8px;
-    }
-
+    .gallery-container { background-color: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 12px; }
+    .gallery-grid { display: grid; gap: 8px; }
     .gallery-grid.count-1 { grid-template-columns: 1fr; }
     .gallery-grid.count-2 { grid-template-columns: repeat(2, 1fr); }
-    .gallery-grid.count-3 {
-      grid-template-columns: 2fr 1fr;
-      grid-template-rows: repeat(2, 1fr);
-    }
-    .gallery-grid.count-3 .gallery-tile:first-child {
-      grid-row: 1 / span 2;
-      aspect-ratio: 4 / 3;
-      height: 100%;
-    }
+    .gallery-grid.count-3 { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, 1fr); }
+    .gallery-grid.count-3 .gallery-tile:first-child { grid-row: 1 / span 2; aspect-ratio: 4 / 3; height: 100%; }
     .gallery-grid.count-4 { grid-template-columns: repeat(2, 1fr); }
-
     .gallery-tile {
-      position: relative;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background-color: #e2e8f0;
-      aspect-ratio: 4 / 3;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      padding: 0;
-      display: block;
-      width: 100%;
-      text-align: left;
+      position: relative; border-radius: var(--radius-sm); overflow: hidden;
+      background-color: #e2e8f0; aspect-ratio: 4 / 3; cursor: pointer;
+      border: 1px solid var(--border); padding: 0; display: block; width: 100%; text-align: left;
       transition: border-color var(--transition);
     }
+    .gallery-tile:hover, .gallery-tile:focus-visible { border-color: var(--primary); outline: none; }
+    .gallery-tile img, .gallery-tile video { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-tile iframe { width: 100%; height: 100%; border: 0; pointer-events: none; }
 
-    .gallery-tile:hover,
-    .gallery-tile:focus-visible {
-      border-color: var(--primary);
-      outline: none;
-    }
-
-    .gallery-tile img,
-    .gallery-tile video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .gallery-tile iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      pointer-events: none;
-    }
-
-    .video-indicator {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: rgba(15, 23, 42, 0.28);
-      color: #ffffff;
-      pointer-events: none;
-    }
-
-    .video-play-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background-color: rgba(15, 23, 42, 0.78);
-      display: grid;
-      place-items: center;
-      border: 2px solid #ffffff;
-    }
-
-    .gallery-more-overlay {
-      position: absolute;
-      inset: 0;
-      background-color: rgba(15, 23, 42, 0.62);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1.1rem;
-      display: grid;
-      place-items: center;
-    }
+    .video-indicator { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: rgba(15, 23, 42, 0.28); color: #ffffff; pointer-events: none; }
+    .video-play-circle { width: 44px; height: 44px; border-radius: 50%; background-color: rgba(15, 23, 42, 0.78); display: grid; place-items: center; border: 2px solid #ffffff; }
+    .gallery-more-overlay { position: absolute; inset: 0; background-color: rgba(15, 23, 42, 0.62); color: #ffffff; font-weight: 700; font-size: 1.1rem; display: grid; place-items: center; }
 
     .media-fallback {
-      width: 100%;
-      height: 100%;
-      min-height: 120px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px;
-      text-align: center;
-      background-color: var(--bg-surface);
-      color: var(--text-muted);
-      font-size: 0.82rem;
+      width: 100%; height: 100%; min-height: 120px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; padding: 12px;
+      text-align: center; background-color: var(--bg-surface); color: var(--text-muted); font-size: 0.82rem;
     }
-
     .no-media-box {
-      aspect-ratio: 16 / 10;
-      border-radius: var(--radius-sm);
-      border: 1px dashed var(--border-strong);
-      background-color: var(--bg-page);
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 0.88rem;
+      aspect-ratio: 16 / 10; border-radius: var(--radius-sm); border: 1px dashed var(--border-strong);
+      background-color: var(--bg-page); color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 0.88rem;
     }
 
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 12px;
-    }
-
-    .card-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 12px; }
+    .card-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .type-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background-color: var(--bg-surface);
-      color: var(--text-secondary);
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border);
+      background-color: var(--bg-surface); color: var(--text-secondary);
     }
-
-    .type-badge.link {
-      border-color: #bae6fd;
-      background-color: var(--primary-soft);
-      color: var(--primary-active);
-    }
-
-    .product-price {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .product-title {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-
-    .product-description {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      white-space: pre-line;
-      flex: 1;
-    }
-
-    .card-footer {
-      padding: 0 20px 20px;
-    }
+    .type-badge.link { border-color: #bae6fd; background-color: var(--primary-soft); color: var(--primary-active); }
+    .product-price { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+    .product-title { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--text-main); line-height: 1.3; }
+    .product-description { margin: 0; font-size: 0.94rem; color: var(--text-secondary); white-space: pre-line; flex: 1; }
+    .card-footer { padding: 0 20px 20px; }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 18px; border-radius: var(--radius-sm);
+      border: 1px solid transparent; font-size: 0.95rem; font-weight: 600; cursor: pointer;
       transition: background-color var(--transition), border-color var(--transition), color var(--transition);
       text-align: center;
     }
-
-    .btn:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
+    .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     .btn-block { width: 100%; }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: #ffffff;
-    }
-
+    .btn-primary { background-color: var(--primary); color: #ffffff; }
     .btn-primary:hover { background-color: var(--primary-hover); }
     .btn-primary:active { background-color: var(--primary-active); }
-    .btn-primary:disabled {
-      background-color: #7dd3fc;
-      cursor: not-allowed;
+    .btn-primary:disabled { background-color: #7dd3fc; cursor: not-allowed; }
+    .btn-secondary { background-color: var(--bg-page); color: var(--text-main); border-color: var(--border-strong); }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--bg-surface); border-color: var(--text-muted); }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-link-sm {
+      background: none; border: none; padding: 4px 8px; color: var(--primary-active);
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; border-radius: 6px;
     }
+    .btn-link-sm:hover { background-color: var(--primary-soft); }
 
-    .btn-secondary {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--bg-surface);
-      border-color: var(--text-muted);
-    }
-
-    .btn-secondary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* Empty & Loading States */
+    /* Empty & Loading */
     .state-panel {
-      text-align: center;
-      padding: 56px 24px;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      background-color: var(--bg-surface);
-      max-width: 640px;
-      margin: 12px auto;
+      text-align: center; padding: 56px 24px; border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg); background-color: var(--bg-surface); max-width: 640px; margin: 12px auto;
     }
+    .state-panel h2 { margin: 12px 0 8px; font-size: 1.25rem; color: var(--text-main); }
+    .state-panel p { margin: 0 auto 20px; max-width: 440px; color: var(--text-secondary); font-size: 0.95rem; }
 
-    .state-panel h2 {
-      margin: 12px 0 8px;
-      font-size: 1.25rem;
-      color: var(--text-main);
-    }
-
-    .state-panel p {
-      margin: 0 auto 20px;
-      max-width: 440px;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    .skeleton-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
+    .skeleton-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .skeleton-grid[hidden] { display: none; }
-
-    .skeleton-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background-color: var(--bg-card);
-    }
-
+    .skeleton-card { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background-color: var(--bg-card); }
     .skeleton-block { background-color: #e2e8f0; }
     .skeleton-media { height: 210px; width: 100%; }
     .skeleton-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
@@ -633,374 +276,187 @@
 
     /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background-color: rgba(15, 23, 42, 0.72);
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      position: fixed; inset: 0; z-index: 100; background-color: rgba(15, 23, 42, 0.72);
+      display: none; align-items: flex-start; justify-content: center;
+      padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal-dialog {
-      background-color: var(--bg-page);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      width: 100%;
-      max-width: 600px;
-      max-height: calc(100dvh - 32px);
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      background-color: var(--bg-page); border-radius: var(--radius-lg);
+      border: 1px solid var(--border); width: 100%; max-width: 680px;
+      max-height: calc(100dvh - 32px); margin: auto; display: flex; flex-direction: column;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
     }
-
-    .modal-dialog.viewer-dialog {
-      max-width: 980px;
-      background-color: #0f172a;
-      border-color: #334155;
-      color: #ffffff;
-    }
+    .modal-dialog.settings-dialog { max-width: 520px; }
+    .modal-dialog.viewer-dialog { max-width: 980px; background-color: #0f172a; border-color: #334155; color: #ffffff; }
 
     .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      padding: 20px 24px; border-bottom: 1px solid var(--border); flex-shrink: 0;
     }
-
     .viewer-dialog .modal-header { border-bottom-color: #334155; }
-
-    .modal-title {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .modal-subtitle {
-      margin: 6px 0 0;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
+    .modal-title { margin: 0; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+    .modal-subtitle { margin: 4px 0 0; font-size: 0.88rem; color: var(--text-secondary); }
     .viewer-dialog .modal-subtitle { color: #cbd5e1; }
 
     .modal-close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background-color: var(--bg-surface);
-      color: var(--text-main);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background-color: var(--bg-surface); color: var(--text-main); cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0;
       transition: background-color var(--transition), border-color var(--transition);
     }
+    .modal-close-btn:hover, .modal-close-btn:focus-visible { background-color: #e2e8f0; outline: none; }
+    .viewer-dialog .modal-close-btn { background-color: #1e293b; border-color: #475569; color: #ffffff; }
+    .viewer-dialog .modal-close-btn:hover, .viewer-dialog .modal-close-btn:focus-visible { background-color: #334155; }
 
-    .modal-close-btn:hover,
-    .modal-close-btn:focus-visible {
-      background-color: #e2e8f0;
-      outline: none;
-    }
+    .modal-body { padding: 22px 24px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1 1 auto; min-height: 0; }
 
-    .viewer-dialog .modal-close-btn {
-      background-color: #1e293b;
-      border-color: #475569;
-      color: #ffffff;
+    /* Settings Options */
+    .mode-options { display: flex; flex-direction: column; gap: 12px; }
+    .mode-option {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px;
+      border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      background-color: var(--bg-page); cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
     }
-
-    .viewer-dialog .modal-close-btn:hover,
-    .viewer-dialog .modal-close-btn:focus-visible {
-      background-color: #334155;
-    }
-
-    .modal-body {
-      padding: 24px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      flex: 1 1 auto;
-      min-height: 0;
-    }
+    .mode-option:hover { border-color: var(--border-strong); background-color: var(--bg-surface); }
+    .mode-option.selected { border-color: var(--primary); background-color: var(--primary-soft); }
+    .mode-option input[type="radio"] { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
+    .mode-option-title { display: block; font-weight: 700; font-size: 0.96rem; color: var(--text-main); margin-bottom: 2px; }
+    .mode-option-desc { display: block; font-size: 0.84rem; color: var(--text-secondary); }
 
     /* Viewer Stage */
     .viewer-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 340px;
-      max-height: 68vh;
-      background-color: #020617;
-      border-radius: var(--radius-md);
-      overflow: hidden;
+      position: relative; display: flex; align-items: center; justify-content: center;
+      min-height: 340px; max-height: 68vh; background-color: #020617;
+      border-radius: var(--radius-md); overflow: hidden;
     }
-
     .viewer-stage img { max-width: 100%; max-height: 68vh; object-fit: contain; }
     .viewer-stage video { width: 100%; max-height: 68vh; background-color: #000000; }
     .viewer-stage iframe { width: 100%; height: min(65vh, 520px); border: 0; background-color: #000000; }
+    .viewer-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+    .viewer-counter { font-size: 0.9rem; color: #cbd5e1; font-weight: 500; }
 
-    .viewer-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .viewer-counter {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      font-weight: 500;
-    }
-
-    /* Single-Field Stepper Order Form */
-    #orderForm {
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-
-    .stepper-progress-wrap {
-      margin-bottom: 22px;
-    }
-
+    /* Order Form (Both Modes) */
+    #orderForm { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    .stepper-progress-wrap { margin-bottom: 20px; }
     .stepper-progress-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;
     }
-
-    .stepper-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background-color: var(--border);
-      overflow: hidden;
-    }
-
-    .stepper-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--primary);
-      border-radius: 999px;
-      transition: width 0.24s ease;
-    }
+    .stepper-track { width: 100%; height: 7px; border-radius: 999px; background-color: var(--border); overflow: hidden; }
+    .stepper-fill { height: 100%; width: 0%; background-color: var(--primary); border-radius: 999px; transition: width 0.24s ease; }
 
     .step-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px 22px;
+      background-color: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 20px;
     }
+    .step-heading { margin: 0 0 4px; font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
+    .step-description { margin: 0 0 18px; font-size: 0.9rem; color: var(--text-secondary); }
 
-    .step-badge-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .group-fields-stack { display: flex; flex-direction: column; gap: 16px; }
+    .classic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .classic-grid .field-block.full-width { grid-column: 1 / -1; }
 
-    .step-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background-color: var(--primary-soft);
-      color: var(--primary-active);
-    }
-
-    .step-tag.optional {
-      background-color: #e2e8f0;
-      color: var(--text-secondary);
-    }
-
-    .step-heading {
-      margin: 0 0 6px;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.25;
-    }
-
-    .step-description {
-      margin: 0 0 18px;
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-    }
+    .field-block { display: flex; flex-direction: column; gap: 6px; }
+    .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field-label { font-size: 0.92rem; font-weight: 600; color: var(--text-main); }
+    .field-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background-color: var(--primary-soft); color: var(--primary-active); }
+    .field-badge.optional { background-color: #e2e8f0; color: var(--text-secondary); }
+    .field-help { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+    .field-error { font-size: 0.8rem; color: var(--danger); font-weight: 500; margin: 2px 0 0; display: none; }
+    .field-error.visible { display: block; }
 
     .form-control {
-      width: 100%;
-      padding: 13px 14px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-size: 1rem;
+      width: 100%; padding: 11px 13px;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm);
+      background-color: var(--bg-page); color: var(--text-main); font-size: 0.96rem;
       transition: border-color var(--transition), box-shadow var(--transition);
     }
+    .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .form-control.invalid { border-color: var(--danger); background-color: #fffafa; }
+    .form-control.invalid:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14); }
+    textarea.form-control { min-height: 92px; resize: vertical; }
 
-    .form-control:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px var(--primary-soft);
+    /* Review Screen */
+    .review-list { display: flex; flex-direction: column; gap: 14px; }
+    .review-section { border: 1px solid var(--border); border-radius: var(--radius-md); background-color: var(--bg-page); overflow: hidden; }
+    .review-section-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; background-color: var(--bg-surface); border-bottom: 1px solid var(--border);
     }
+    .review-section-title { font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin: 0; }
+    .review-items { padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .review-item { display: flex; flex-direction: column; gap: 2px; border-bottom: 1px dashed var(--border); padding-bottom: 8px; }
+    .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .review-key { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .review-val { font-size: 0.94rem; color: var(--text-main); white-space: pre-wrap; word-break: break-word; }
+    .review-val.empty { color: var(--text-muted); font-style: italic; }
 
-    textarea.form-control {
-      min-height: 124px;
-      resize: vertical;
+    /* Confirmation Popup View */
+    .success-panel { text-align: center; padding: 18px 10px; }
+    .success-icon {
+      width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 14px;
+      background-color: var(--success-bg); color: var(--success); border: 2px solid #a7f3d0;
+      display: grid; place-items: center;
     }
-
-    .step-hint {
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .success-title { margin: 0 0 8px; font-size: 1.35rem; font-weight: 800; color: var(--text-main); }
+    .success-copy { margin: 0 auto 18px; max-width: 440px; font-size: 0.96rem; color: var(--text-secondary); line-height: 1.55; }
+    .ref-chip {
+      display: inline-flex; flex-direction: column; gap: 2px; padding: 10px 18px;
+      background-color: var(--bg-surface); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); margin-bottom: 14px;
     }
+    .ref-chip-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
+    .ref-chip-value { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
 
     .form-message {
-      display: none;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      margin-bottom: 16px;
-      border: 1px solid transparent;
+      display: none; padding: 12px 14px; border-radius: var(--radius-sm);
+      font-size: 0.9rem; margin-bottom: 14px; border: 1px solid transparent;
     }
-
     .form-message.visible { display: block; }
-
-    .form-message.error {
-      background-color: var(--danger-bg);
-      border-color: #fecaca;
-      color: var(--danger);
-    }
-
-    .form-message.success {
-      background-color: var(--success-bg);
-      border-color: #a7f3d0;
-      color: var(--success);
-    }
+    .form-message.error { background-color: var(--danger-bg); border-color: #fecaca; color: var(--danger); }
 
     .modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 24px;
-      border-top: 1px solid var(--border);
-      background-color: var(--bg-surface);
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 24px; border-top: 1px solid var(--border); background-color: var(--bg-surface); flex-shrink: 0;
     }
-
-    .footer-nav-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .footer-nav-group { display: flex; align-items: center; gap: 10px; }
 
     /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      background-color: var(--bg-surface);
-      padding: 32px 0;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-    }
+    .site-footer { border-top: 1px solid var(--border); background-color: var(--bg-surface); padding: 32px 0; color: var(--text-secondary); font-size: 0.9rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-brand { font-weight: 700; color: var(--text-main); }
 
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .footer-brand {
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    /* Back to Top */
     .back-to-top {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 35;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      box-shadow: var(--shadow-md);
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: fixed; right: 20px; bottom: 20px; z-index: 35; width: 44px; height: 44px;
+      border-radius: 50%; border: 1px solid var(--border-strong); background-color: var(--bg-page);
+      color: var(--text-main); box-shadow: var(--shadow-md); cursor: pointer;
+      display: none; align-items: center; justify-content: center;
       transition: background-color var(--transition), border-color var(--transition), color var(--transition);
     }
-
     .back-to-top.visible { display: flex; }
+    .back-to-top:hover, .back-to-top:focus-visible { background-color: var(--primary); border-color: var(--primary); color: #ffffff; outline: none; }
 
-    .back-to-top:hover,
-    .back-to-top:focus-visible {
-      background-color: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      outline: none;
-    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* Responsive Breakpoints */
     @media (max-width: 1024px) {
-      .products-grid,
-      .skeleton-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .products-grid, .skeleton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 680px) {
       .nav-links { display: none; }
-      .products-grid, .skeleton-grid { grid-template-columns: 1fr; }
+      .products-grid, .skeleton-grid, .classic-grid { grid-template-columns: 1fr; }
       .catalogue-hero { padding: 28px 0 22px; }
       .modal-backdrop { padding: 10px; }
       .modal-dialog { max-height: calc(100dvh - 20px); }
       .modal-header, .modal-body, .modal-footer { padding: 14px 16px; }
-      .step-card { padding: 18px 16px; }
-      .step-heading { font-size: 1.18rem; }
+      .step-card { padding: 16px 14px; }
       .modal-footer { flex-direction: column-reverse; align-items: stretch; }
       .footer-nav-group { width: 100%; }
       .modal-footer .btn { flex: 1; width: 100%; }
       .viewer-nav { flex-wrap: wrap; }
+      .tip-popover { top: 70px; right: 12px; }
     }
   </style>
 </head>
@@ -1025,9 +481,55 @@
           <span class="connection-dot" aria-hidden="true"></span>
           <span id="connectionText">Connecting...</span>
         </div>
+
+        <button
+          type="button"
+          id="openSettingsBtn"
+          class="settings-icon-btn"
+          aria-label="Order form layout settings"
+          title="Order form settings"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- One-time Gear Tip Popup -->
+  <aside class="tip-popover" id="gearTipPopover" role="dialog" aria-label="Tip about order form settings">
+    <div class="tip-illustration" aria-hidden="true">
+      <svg viewBox="0 0 280 86" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left card: Step-by-step wizard -->
+        <rect x="4" y="4" width="122" height="78" rx="8" fill="#ffffff" stroke="#00a8e8" stroke-width="2"/>
+        <rect x="14" y="14" width="60" height="6" rx="3" fill="#00a8e8"/>
+        <rect x="78" y="14" width="38" height="6" rx="3" fill="#e2e8f0"/>
+        <rect x="14" y="29" width="102" height="14" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="14" y="49" width="102" height="14" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="80" y="68" width="36" height="8" rx="3" fill="#00a8e8"/>
+        <!-- Arrow divider -->
+        <text x="140" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">VS</text>
+        <!-- Right card: Classic full form -->
+        <rect x="154" y="4" width="122" height="78" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="164" y="14" width="48" height="10" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="218" y="14" width="48" height="10" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="164" y="30" width="48" height="10" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="218" y="30" width="48" height="10" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="164" y="46" width="102" height="14" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="220" y="66" width="46" height="10" rx="3" fill="#0f172a"/>
+      </svg>
+    </div>
+    <h3 class="tip-title">Choose your order form style</h3>
+    <p class="tip-desc">
+      Click the <strong>gear icon</strong> at the top anytime to switch between the <strong>step-by-step wizard</strong> and the <strong>single full form</strong>. Your choice is saved automatically.
+    </p>
+    <div class="tip-actions">
+      <button type="button" class="btn btn-secondary" id="dismissTipBtn">Got it</button>
+      <button type="button" class="btn btn-primary" id="tipOpenSettingsBtn">Choose Style</button>
+    </div>
+  </aside>
 
   <main id="top">
     <section class="catalogue-hero">
@@ -1069,7 +571,6 @@
       <div class="container">
         <div class="alert-banner error" id="catalogueErrorBanner" role="alert"></div>
 
-        <!-- Loading Skeletons -->
         <div class="skeleton-grid" id="loadingSkeletons" aria-label="Loading products">
           <div class="skeleton-card">
             <div class="skeleton-block skeleton-media"></div>
@@ -1103,10 +604,8 @@
           </div>
         </div>
 
-        <!-- Product Grid -->
         <div class="products-grid" id="productsGrid" hidden></div>
 
-        <!-- Empty Catalogue State -->
         <div class="state-panel" id="emptyCatalogueState" hidden>
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted); margin: 0 auto;" aria-hidden="true">
             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
@@ -1117,7 +616,6 @@
           <p>Products published by the administrator will appear here automatically without needing to refresh this page.</p>
         </div>
 
-        <!-- No Search Results State -->
         <div class="state-panel" id="noResultsState" hidden>
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted); margin: 0 auto;" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
@@ -1146,6 +644,46 @@
     </svg>
   </button>
 
+  <!-- Order Form Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-dialog settings-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="settingsModalTitle">Order Form Settings</h2>
+          <p class="modal-subtitle">Choose how you prefer to fill in order details. Saved on this device.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeSettingsBtn" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="mode-options" id="modeOptions">
+          <label class="mode-option" data-mode="wizard">
+            <input type="radio" name="orderFormMode" value="wizard" />
+            <span>
+              <span class="mode-option-title">Grouped Step-by-Step Wizard</span>
+              <span class="mode-option-desc">2–3 related fields per screen with a progress bar and a final review step before submitting.</span>
+            </span>
+          </label>
+          <label class="mode-option" data-mode="classic">
+            <input type="radio" name="orderFormMode" value="classic" />
+            <span>
+              <span class="mode-option-title">Classic Single Form (All Fields)</span>
+              <span class="mode-option-desc">View and complete all 13 order fields on one scrollable screen at once.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelSettingsBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveSettingsBtn">Save Preference</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Full-Size Visual Viewer Modal -->
   <div class="modal-backdrop" id="viewerModal" role="dialog" aria-modal="true" aria-labelledby="viewerModalTitle">
     <div class="modal-dialog viewer-dialog">
@@ -1172,7 +710,7 @@
     </div>
   </div>
 
-  <!-- Customer Order Modal (One Field at a Time) -->
+  <!-- Order Modal (Supports Both Wizard & Classic Modes) -->
   <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -1193,34 +731,43 @@
           <div class="form-message" id="orderFormMessage" role="alert" aria-live="polite"></div>
 
           <div id="orderStepperContainer">
-            <div class="stepper-progress-wrap">
+            <div class="stepper-progress-wrap" id="stepperProgressWrap">
               <div class="stepper-progress-meta">
-                <span id="stepCounterText">Step 1 of 13</span>
-                <span id="stepPercentText">8%</span>
+                <span id="stepCounterText">Step 1 of 6</span>
+                <span id="stepPercentText">17%</span>
               </div>
               <div class="stepper-track" aria-hidden="true">
                 <div class="stepper-fill" id="stepperFill"></div>
               </div>
             </div>
 
-            <div class="step-card">
-              <div class="step-badge-row">
-                <span class="step-tag" id="stepRequiredBadge">Required</span>
-              </div>
-              <h3 class="step-heading" id="stepHeading"></h3>
-              <p class="step-description" id="stepDescription"></p>
-              <div id="stepInputMount"></div>
-              <div class="step-hint" id="stepHint"></div>
+            <div class="step-card" id="stepCard"></div>
+          </div>
+
+          <div id="orderSuccessView" class="success-panel" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
             </div>
+            <h3 class="success-title">Order Received!</h3>
+            <p class="success-copy" id="successCopyText"></p>
+            <div class="ref-chip">
+              <span class="ref-chip-label">Order Reference ID</span>
+              <span class="ref-chip-value" id="successRefId"></span>
+            </div>
+            <p class="field-help" style="max-width: 400px; margin: 0 auto;">
+              Please save your reference ID in case you need to follow up with our team. Check your spam or promotions folder if you do not see the email within a few minutes.
+            </p>
           </div>
         </div>
 
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" id="cancelOrderBtn">Cancel</button>
-          <div class="footer-nav-group">
+          <div class="footer-nav-group" id="orderFooterNav">
             <button type="button" class="btn btn-secondary" id="prevStepBtn">Previous</button>
             <button type="button" class="btn btn-primary" id="nextStepBtn">Next</button>
-            <button type="submit" class="btn btn-primary" id="submitOrderBtn" style="display: none;">Submit Order</button>
+            <button type="submit" class="btn btn-primary" id="submitOrderBtn" style="display: none;">Confirm &amp; Submit Order</button>
           </div>
         </div>
       </form>
@@ -1228,7 +775,7 @@
   </div>
 
   <script type="module">
-     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import {
       getDatabase,
       ref,
@@ -1255,139 +802,218 @@
     const PUBLIC_PRODUCTS_PATH = "publicProducts";
     const ORDERS_PATH = "orders";
 
-    const ORDER_STEPS = [
+    const STORAGE_KEYS = {
+      formMode: "beoneiii_order_form_mode",
+      tipSeen: "beoneiii_gear_tip_seen"
+    };
+
+    function getSavedFormMode() {
+      try {
+        const val = localStorage.getItem(STORAGE_KEYS.formMode);
+        return val === "classic" ? "classic" : "wizard";
+      } catch {
+        return "wizard";
+      }
+    }
+
+    function saveFormMode(mode) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.formMode, mode === "classic" ? "classic" : "wizard");
+      } catch {}
+    }
+
+    function hasSeenGearTip() {
+      try {
+        return localStorage.getItem(STORAGE_KEYS.tipSeen) === "1";
+      } catch {
+        return false;
+      }
+    }
+
+    function markGearTipSeen() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.tipSeen, "1");
+      } catch {}
+    }
+
+    const ORDER_GROUPS = [
       {
-        key: "businessName",
-        heading: "Business or brand name",
-        description: "Enter your business name or brand name here as it should appear on your order.",
-        placeholder: "e.g., BeOneIII Prints or Apex Studio",
-        inputType: "text",
-        maxLength: 120,
-        required: true,
-        hint: "Press Enter to continue or click Next."
+        id: "business",
+        title: "Business Information",
+        description: "Tell us who is placing this order so we can brand and bill it accurately.",
+        fields: [
+          {
+            key: "businessName",
+            label: "Business or brand name",
+            placeholder: "e.g., BeOneIII Prints or Apex Studio",
+            help: "Enter the name as it should appear on your order.",
+            inputType: "text",
+            maxLength: 120,
+            required: true,
+            minLength: 2,
+            requireLetters: true
+          },
+          {
+            key: "businessAddress",
+            label: "Business address",
+            placeholder: "e.g., 14 Allen Avenue, Ikeja, Lagos",
+            help: "Include street number/name, area, and city.",
+            inputType: "text",
+            maxLength: 250,
+            required: true,
+            minLength: 8,
+            minWords: 2,
+            requireLetters: true
+          },
+          {
+            key: "services",
+            label: "Business services or products",
+            placeholder: "e.g., Custom branding, packaging, retail goods",
+            help: "Briefly list what your business sells or offers.",
+            inputType: "text",
+            maxLength: 200,
+            required: true,
+            minLength: 4,
+            requireLetters: true
+          }
+        ]
       },
       {
-        key: "businessAddress",
-        heading: "Business address",
-        description: "Where is your business or office located?",
-        placeholder: "e.g., 14 Allen Avenue, Ikeja, Lagos",
-        inputType: "text",
-        maxLength: 250,
-        required: true,
-        hint: "Include street, area, and city."
+        id: "brand",
+        title: "Brand Style & Overview",
+        description: "Share a short overview and the visual look you want us to follow.",
+        fields: [
+          {
+            key: "businessDescription",
+            label: "Short business description",
+            placeholder: "Describe what your business does and who your customers are...",
+            help: "Write at least 1 short sentence (minimum 15 characters).",
+            inputType: "textarea",
+            maxLength: 600,
+            required: true,
+            minLength: 15,
+            minWords: 3,
+            requireLetters: true,
+            fullWidth: true
+          },
+          {
+            key: "designTheme",
+            label: "Preferred design theme",
+            placeholder: "e.g., Clean minimalist, royal blue & gold",
+            help: "Colors, style, mood, or brand guidelines.",
+            inputType: "text",
+            maxLength: 160,
+            required: true,
+            minLength: 3,
+            requireLetters: true
+          }
+        ]
       },
       {
-        key: "services",
-        heading: "Business services or products",
-        description: "Briefly list the main services or products your business offers.",
-        placeholder: "e.g., Custom branding, packaging, retail goods",
-        inputType: "text",
-        maxLength: 200,
-        required: true,
-        hint: "This helps us match the style to your industry."
+        id: "specs",
+        title: "Order Specifications",
+        description: "Tell us the exact size, finish, and total quantity you need.",
+        fields: [
+          {
+            key: "specifications",
+            label: "Item size or specifications",
+            placeholder: "e.g., A4 glossy, 85x55mm matte, 300gsm",
+            help: "Include dimensions, material, or format.",
+            inputType: "text",
+            maxLength: 200,
+            required: true,
+            minLength: 2
+          },
+          {
+            key: "quantity",
+            label: "Total quantity or copies",
+            placeholder: "e.g., 100",
+            help: "Whole number of at least 1.",
+            inputType: "number",
+            min: 1,
+            max: 1000000,
+            required: true
+          }
+        ]
       },
       {
-        key: "specifications",
-        heading: "Item size or specifications",
-        description: "Enter the dimensions, finish, material, or format for each item.",
-        placeholder: "e.g., A4 glossy, 85x55mm matte, 300gsm",
-        inputType: "text",
-        maxLength: 200,
-        required: true,
-        hint: "If you are unsure, write what you have in mind."
+        id: "contact",
+        title: "Contact Information",
+        description: "Where should we send your order confirmation, proofs, and updates?",
+        fields: [
+          {
+            key: "contact",
+            label: "Business contact number",
+            placeholder: "e.g., +234 800 000 0000",
+            help: "Include a reachable phone or WhatsApp number (7–15 digits).",
+            inputType: "tel",
+            maxLength: 40,
+            required: true
+          },
+          {
+            key: "email",
+            label: "Business email address",
+            placeholder: "e.g., orders@yourbusiness.com",
+            help: "Your confirmation and payment details will be sent here.",
+            inputType: "email",
+            maxLength: 150,
+            required: true
+          },
+          {
+            key: "website",
+            label: "Business website",
+            placeholder: "https://example.com",
+            help: "Optional — leave blank if you do not have one.",
+            inputType: "url",
+            maxLength: 250,
+            required: false,
+            fullWidth: true
+          }
+        ]
       },
       {
-        key: "quantity",
-        heading: "Total quantity or copies",
-        description: "How many units or copies would you like to order?",
-        placeholder: "e.g., 100",
-        inputType: "number",
-        min: 1,
-        max: 1000000,
-        required: true,
-        hint: "Enter a whole number of at least 1."
-      },
-      {
-        key: "designTheme",
-        heading: "Preferred design theme",
-        description: "Share your preferred colors, mood, or visual direction.",
-        placeholder: "e.g., Clean minimalist, royal blue & gold",
-        inputType: "text",
-        maxLength: 160,
-        required: true,
-        hint: "You can also mention any brand guidelines."
-      },
-      {
-        key: "businessDescription",
-        heading: "Short business description",
-        description: "Tell us a little more about what your business does and who your customers are.",
-        placeholder: "Describe your business in 1–3 sentences...",
-        inputType: "textarea",
-        maxLength: 600,
-        required: true,
-        hint: "Use Next below when you are finished."
-      },
-      {
-        key: "contact",
-        heading: "Business contact number",
-        description: "Enter a phone or WhatsApp number we can reach you on.",
-        placeholder: "e.g., +234 800 000 0000",
-        inputType: "tel",
-        maxLength: 40,
-        required: true,
-        hint: "Used for order confirmation and proofs."
-      },
-      {
-        key: "email",
-        heading: "Business email address",
-        description: "Where should we send your order summary and updates?",
-        placeholder: "e.g., orders@yourbusiness.com",
-        inputType: "email",
-        maxLength: 150,
-        required: true,
-        hint: "Must be a valid email address."
-      },
-      {
-        key: "website",
-        heading: "Business website",
-        description: "If your business has a website or social link, paste it here.",
-        placeholder: "https://example.com",
-        inputType: "url",
-        maxLength: 250,
-        required: false,
-        hint: "Optional — click Next to skip if you do not have one."
-      },
-      {
-        key: "deliveryLocation",
-        heading: "Delivery location",
-        description: "Where should the completed order be delivered?",
-        placeholder: "e.g., Lekki Phase 1, Lagos",
-        inputType: "text",
-        maxLength: 250,
-        required: true,
-        hint: "Can match your business address or a different drop-off point."
-      },
-      {
-        key: "deliveryContact",
-        heading: "Delivery contact number",
-        description: "Who should the dispatch rider call upon arrival?",
-        placeholder: "e.g., +234 801 000 0000",
-        inputType: "tel",
-        maxLength: 60,
-        required: true,
-        hint: "Include a direct phone number."
-      },
-      {
-        key: "additionalInstructions",
-        heading: "Additional instructions",
-        description: "Any deadlines, packaging notes, or special requests for our team?",
-        placeholder: "Any extra notes, deadlines, or delivery preferences...",
-        inputType: "textarea",
-        maxLength: 1000,
-        required: false,
-        hint: "Optional — click Submit Order when ready."
+        id: "delivery",
+        title: "Delivery & Notes",
+        description: "Let us know where to deliver your order and who to call upon arrival.",
+        fields: [
+          {
+            key: "deliveryLocation",
+            label: "Delivery location",
+            placeholder: "e.g., 22 Admiralty Way, Lekki Phase 1, Lagos",
+            help: "Enter a clear street, landmark, or area.",
+            inputType: "text",
+            maxLength: 250,
+            required: true,
+            minLength: 8,
+            minWords: 2,
+            requireLetters: true
+          },
+          {
+            key: "deliveryContact",
+            label: "Delivery contact number",
+            placeholder: "e.g., +234 801 000 0000",
+            help: "Direct phone number for the dispatch rider.",
+            inputType: "tel",
+            maxLength: 60,
+            required: true
+          },
+          {
+            key: "additionalInstructions",
+            label: "Additional instructions",
+            placeholder: "Any extra notes, deadlines, or delivery preferences...",
+            help: "Optional — leave blank if none.",
+            inputType: "textarea",
+            maxLength: 1000,
+            required: false,
+            fullWidth: true
+          }
+        ]
       }
     ];
+
+    const ALL_FIELDS = ORDER_GROUPS.flatMap((g) => g.fields);
+    const REVIEW_STEP_INDEX = ORDER_GROUPS.length;
+    const TOTAL_STEPS = ORDER_GROUPS.length + 1;
 
     const state = {
       products: [],
@@ -1396,6 +1022,7 @@
       searchQuery: "",
       activeOrderProduct: null,
       isSubmittingOrder: false,
+      orderFormMode: getSavedFormMode(),
       orderStepIndex: 0,
       orderAnswers: {},
       viewer: {
@@ -1409,6 +1036,15 @@
     const dom = {
       connectionBadge: document.getElementById("connectionBadge"),
       connectionText: document.getElementById("connectionText"),
+      openSettingsBtn: document.getElementById("openSettingsBtn"),
+      gearTipPopover: document.getElementById("gearTipPopover"),
+      dismissTipBtn: document.getElementById("dismissTipBtn"),
+      tipOpenSettingsBtn: document.getElementById("tipOpenSettingsBtn"),
+      settingsModal: document.getElementById("settingsModal"),
+      closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+      cancelSettingsBtn: document.getElementById("cancelSettingsBtn"),
+      saveSettingsBtn: document.getElementById("saveSettingsBtn"),
+      modeOptions: document.getElementById("modeOptions"),
       searchInput: document.getElementById("searchInput"),
       searchClearBtn: document.getElementById("searchClearBtn"),
       resetSearchBtn: document.getElementById("resetSearchBtn"),
@@ -1421,7 +1057,6 @@
       noResultsText: document.getElementById("noResultsText"),
       currentYear: document.getElementById("currentYear"),
       backToTopBtn: document.getElementById("backToTopBtn"),
-      // Viewer modal
       viewerModal: document.getElementById("viewerModal"),
       viewerModalTitle: document.getElementById("viewerModalTitle"),
       viewerModalSubtitle: document.getElementById("viewerModalSubtitle"),
@@ -1431,21 +1066,21 @@
       viewerNextBtn: document.getElementById("viewerNextBtn"),
       viewerCounter: document.getElementById("viewerCounter"),
       closeViewerBtn: document.getElementById("closeViewerBtn"),
-      // Order modal
       orderModal: document.getElementById("orderModal"),
       orderModalTitle: document.getElementById("orderModalTitle"),
       orderModalSubtitle: document.getElementById("orderModalSubtitle"),
       orderForm: document.getElementById("orderForm"),
       orderStepperContainer: document.getElementById("orderStepperContainer"),
+      stepperProgressWrap: document.getElementById("stepperProgressWrap"),
       stepCounterText: document.getElementById("stepCounterText"),
       stepPercentText: document.getElementById("stepPercentText"),
       stepperFill: document.getElementById("stepperFill"),
-      stepRequiredBadge: document.getElementById("stepRequiredBadge"),
-      stepHeading: document.getElementById("stepHeading"),
-      stepDescription: document.getElementById("stepDescription"),
-      stepInputMount: document.getElementById("stepInputMount"),
-      stepHint: document.getElementById("stepHint"),
+      stepCard: document.getElementById("stepCard"),
       orderFormMessage: document.getElementById("orderFormMessage"),
+      orderSuccessView: document.getElementById("orderSuccessView"),
+      successCopyText: document.getElementById("successCopyText"),
+      successRefId: document.getElementById("successRefId"),
+      orderFooterNav: document.getElementById("orderFooterNav"),
       prevStepBtn: document.getElementById("prevStepBtn"),
       nextStepBtn: document.getElementById("nextStepBtn"),
       submitOrderBtn: document.getElementById("submitOrderBtn"),
@@ -1456,7 +1091,71 @@
     dom.currentYear.textContent = String(new Date().getFullYear());
 
     // =========================================================================
-    // URL & MEDIA HELPERS
+    // SETTINGS & ONE-TIME TIP POPUP
+    // =========================================================================
+
+    function syncSettingsModalSelection(mode) {
+      dom.modeOptions.querySelectorAll(".mode-option").forEach((label) => {
+        const isMatch = label.dataset.mode === mode;
+        label.classList.toggle("selected", isMatch);
+        const radio = label.querySelector('input[type="radio"]');
+        if (radio) radio.checked = isMatch;
+      });
+    }
+
+    function hideGearTip(markSeen = true) {
+      dom.gearTipPopover.classList.remove("visible");
+      if (markSeen) markGearTipSeen();
+    }
+
+    function openSettingsModal() {
+      hideGearTip(true);
+      syncSettingsModalSelection(state.orderFormMode);
+      dom.settingsModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSettingsModal() {
+      if (!dom.settingsModal.classList.contains("open")) return;
+      dom.settingsModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    dom.modeOptions.addEventListener("change", (event) => {
+      if (event.target.name === "orderFormMode") {
+        syncSettingsModalSelection(event.target.value);
+      }
+    });
+
+    dom.saveSettingsBtn.addEventListener("click", () => {
+      const checked = dom.modeOptions.querySelector('input[name="orderFormMode"]:checked');
+      if (checked) {
+        state.orderFormMode = checked.value === "classic" ? "classic" : "wizard";
+        saveFormMode(state.orderFormMode);
+      }
+      closeSettingsModal();
+    });
+
+    dom.openSettingsBtn.addEventListener("click", openSettingsModal);
+    dom.closeSettingsBtn.addEventListener("click", closeSettingsModal);
+    dom.cancelSettingsBtn.addEventListener("click", closeSettingsModal);
+    dom.settingsModal.addEventListener("click", (event) => {
+      if (event.target === dom.settingsModal) closeSettingsModal();
+    });
+
+    dom.dismissTipBtn.addEventListener("click", () => hideGearTip(true));
+    dom.tipOpenSettingsBtn.addEventListener("click", openSettingsModal);
+
+    if (!hasSeenGearTip()) {
+      setTimeout(() => {
+        if (!dom.settingsModal.classList.contains("open") && !dom.orderModal.classList.contains("open")) {
+          dom.gearTipPopover.classList.add("visible");
+        }
+      }, 650);
+    }
+
+    // =========================================================================
+    // VALIDATION HELPERS
     // =========================================================================
 
     function sanitizeSafeUrl(rawUrl) {
@@ -1465,14 +1164,78 @@
       if (!trimmed) return "";
       try {
         const parsed = new URL(trimmed);
-        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-          return parsed.href;
-        }
-        return "";
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
       } catch {
         return "";
       }
     }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    }
+
+    function isRepeatedJunk(text) {
+      const compact = text.toLowerCase().replace(/\s+/g, "");
+      if (compact.length >= 3 && /^(.)\1+$/.test(compact)) return true;
+      if (/(.)\1{4,}/.test(compact)) return true;
+      return false;
+    }
+
+    function isValidPhone(phone) {
+      if (!/^[+\d()\s-]+$/.test(phone)) return false;
+      const digits = phone.replace(/\D/g, "");
+      if (digits.length < 7 || digits.length > 15) return false;
+      if (/^(\d)\1+$/.test(digits)) return false;
+      return true;
+    }
+
+    function validateField(field, rawValue) {
+      const value = String(rawValue ?? "").trim();
+
+      if (field.required && !value) return `${field.label} is required.`;
+      if (!value) return "";
+
+      if (field.inputType === "number") {
+        const num = Number(value);
+        if (!Number.isInteger(num) || num < (field.min ?? 1) || num > (field.max ?? 1000000)) {
+          return `Enter a valid whole number between ${field.min ?? 1} and ${(field.max ?? 1000000).toLocaleString()}.`;
+        }
+        return "";
+      }
+
+      if (field.inputType === "email") {
+        return isValidEmail(value) ? "" : "Enter a valid email address (e.g., orders@yourbusiness.com).";
+      }
+
+      if (field.inputType === "tel") {
+        return isValidPhone(value) ? "" : "Enter a valid phone number (7–15 digits, no repeated fake digits).";
+      }
+
+      if (field.inputType === "url") {
+        return sanitizeSafeUrl(value) ? "" : "Enter a full URL starting with https:// or http://, or leave it blank.";
+      }
+
+      if (isRepeatedJunk(value)) {
+        return `Please enter a real ${field.label.toLowerCase()} instead of repeated characters.`;
+      }
+      if (field.minLength && value.length < field.minLength) {
+        return `${field.label} is too short (minimum ${field.minLength} characters).`;
+      }
+      if (field.requireLetters && !/[a-zA-Z]{2,}/.test(value)) {
+        return `Please enter a valid ${field.label.toLowerCase()} containing real words.`;
+      }
+      if (field.minWords) {
+        const words = value.split(/\s+/).filter((w) => /[a-zA-Z0-9]/.test(w));
+        if (words.length < field.minWords) {
+          return `Please provide more detail (at least ${field.minWords} words).`;
+        }
+      }
+      return "";
+    }
+
+    // =========================================================================
+    // MEDIA HELPERS
+    // =========================================================================
 
     function extractGoogleDriveFileId(url) {
       if (typeof url !== "string") return null;
@@ -1492,18 +1255,12 @@
     function resolveMediaSource(visual) {
       const safeUrl = sanitizeSafeUrl(visual.url);
       if (!safeUrl) return { kind: "invalid", src: "" };
-
       const driveId = extractGoogleDriveFileId(safeUrl);
       if (visual.type === "video") {
-        if (driveId) {
-          return {
-            kind: "iframe",
-            src: `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`
-          };
-        }
-        return { kind: "video", src: safeUrl };
+        return driveId
+          ? { kind: "iframe", src: `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview` }
+          : { kind: "video", src: safeUrl };
       }
-
       if (driveId) {
         return {
           kind: "image",
@@ -1530,13 +1287,7 @@
     function createMediaFallbackElement(labelText) {
       const fallback = document.createElement("div");
       fallback.className = "media-fallback";
-      fallback.innerHTML = `
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-          <circle cx="8.5" cy="8.5" r="1.5"></circle>
-          <polyline points="21 15 16 10 5 21"></polyline>
-        </svg>
-      `;
+      fallback.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`;
       const span = document.createElement("span");
       span.textContent = labelText;
       fallback.appendChild(span);
@@ -1546,7 +1297,6 @@
     function buildGalleryElement(product) {
       const container = document.createElement("div");
       container.className = "gallery-container";
-
       const visuals = product.visuals;
       if (!visuals.length) {
         const emptyBox = document.createElement("div");
@@ -1563,14 +1313,10 @@
       for (let i = 0; i < maxVisible; i++) {
         const visual = visuals[i];
         const resolved = resolveMediaSource(visual);
-
         const tileBtn = document.createElement("button");
         tileBtn.type = "button";
         tileBtn.className = "gallery-tile";
-        tileBtn.setAttribute(
-          "aria-label",
-          `View ${visual.type} ${i + 1} of ${visuals.length} for ${product.name}`
-        );
+        tileBtn.setAttribute("aria-label", `View ${visual.type} ${i + 1} of ${visuals.length} for ${product.name}`);
 
         if (resolved.kind === "invalid") {
           tileBtn.appendChild(createMediaFallbackElement("Unavailable media"));
@@ -1594,20 +1340,11 @@
           video.muted = true;
           video.preload = "metadata";
           video.playsInline = true;
-          video.addEventListener("error", () => {
-            video.replaceWith(createMediaFallbackElement("Video unavailable"));
-          });
+          video.addEventListener("error", () => video.replaceWith(createMediaFallbackElement("Video unavailable")));
           tileBtn.appendChild(video);
-
           const indicator = document.createElement("div");
           indicator.className = "video-indicator";
-          indicator.innerHTML = `
-            <span class="video-play-circle">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-            </span>
-          `;
+          indicator.innerHTML = `<span class="video-play-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></span>`;
           tileBtn.appendChild(indicator);
         } else if (resolved.kind === "iframe") {
           const iframe = document.createElement("iframe");
@@ -1616,16 +1353,9 @@
           iframe.loading = "lazy";
           iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
           tileBtn.appendChild(iframe);
-
           const indicator = document.createElement("div");
           indicator.className = "video-indicator";
-          indicator.innerHTML = `
-            <span class="video-play-circle">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-            </span>
-          `;
+          indicator.innerHTML = `<span class="video-play-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></span>`;
           tileBtn.appendChild(indicator);
         }
 
@@ -1647,6 +1377,7 @@
     // =========================================================================
     // CATALOGUE RENDERING & SEARCH
     // =========================================================================
+
     function formatPrice(price) {
       if (price === null || price === undefined || price === "") return "";
       if (typeof price === "number" && Number.isFinite(price)) return String(price);
@@ -1657,7 +1388,6 @@
       if (!raw || typeof raw !== "object") return null;
       const type = raw.type === "link" ? "link" : raw.type === "normal" ? "normal" : null;
       if (!type) return null;
-
       return {
         id: productId,
         name: typeof raw.name === "string" ? raw.name.trim() : "Untitled Product",
@@ -1750,11 +1480,9 @@
     function getFilteredProducts() {
       const query = state.searchQuery.trim().toLowerCase();
       if (!query) return state.products;
-
-      return state.products.filter((product) => {
-        const haystack = [product.name, product.description, product.keywords].join(" ").toLowerCase();
-        return haystack.includes(query);
-      });
+      return state.products.filter((product) =>
+        [product.name, product.description, product.keywords].join(" ").toLowerCase().includes(query)
+      );
     }
 
     function renderCatalogue() {
@@ -1766,7 +1494,6 @@
         dom.resultsMeta.textContent = "";
         return;
       }
-
       dom.loadingSkeletons.hidden = true;
 
       if (!state.products.length) {
@@ -1779,12 +1506,9 @@
 
       dom.emptyCatalogueState.hidden = true;
       const filtered = getFilteredProducts();
-
-      if (state.searchQuery.trim()) {
-        dom.resultsMeta.textContent = `Showing ${filtered.length} of ${state.products.length} product${state.products.length === 1 ? "" : "s"}`;
-      } else {
-        dom.resultsMeta.textContent = `${state.products.length} product${state.products.length === 1 ? "" : "s"} available`;
-      }
+      dom.resultsMeta.textContent = state.searchQuery.trim()
+        ? `Showing ${filtered.length} of ${state.products.length} product${state.products.length === 1 ? "" : "s"}`
+        : `${state.products.length} product${state.products.length === 1 ? "" : "s"} available`;
 
       if (!filtered.length) {
         dom.productsGrid.hidden = true;
@@ -1796,11 +1520,8 @@
       dom.noResultsState.hidden = true;
       dom.productsGrid.hidden = false;
       dom.productsGrid.innerHTML = "";
-
       const fragment = document.createDocumentFragment();
-      for (const product of filtered) {
-        fragment.appendChild(buildProductCard(product));
-      }
+      for (const product of filtered) fragment.appendChild(buildProductCard(product));
       dom.productsGrid.appendChild(fragment);
     }
 
@@ -1811,19 +1532,17 @@
     }
 
     // =========================================================================
-    // FULL-SIZE VISUAL VIEWER MODAL
+    // VISUAL VIEWER MODAL
     // =========================================================================
 
     function renderViewerSlide() {
       const { visuals, currentIndex, productName } = state.viewer;
       const visual = visuals[currentIndex];
       dom.viewerStage.innerHTML = "";
-
       if (!visual) {
         dom.viewerStage.appendChild(createMediaFallbackElement("Visual not available"));
         return;
       }
-
       const resolved = resolveMediaSource(visual);
       if (resolved.kind === "invalid") {
         dom.viewerStage.appendChild(createMediaFallbackElement("Unavailable media link"));
@@ -1845,9 +1564,7 @@
         video.src = resolved.src;
         video.controls = true;
         video.playsInline = true;
-        video.addEventListener("error", () => {
-          video.replaceWith(createMediaFallbackElement("Video could not be loaded"));
-        });
+        video.addEventListener("error", () => video.replaceWith(createMediaFallbackElement("Video could not be loaded")));
         dom.viewerStage.appendChild(video);
       } else if (resolved.kind === "iframe") {
         const iframe = document.createElement("iframe");
@@ -1860,7 +1577,6 @@
 
       dom.viewerModalSubtitle.textContent = visual.type === "video" ? "Video preview" : "Image preview";
       dom.viewerCounter.textContent = `${currentIndex + 1} / ${visuals.length}`;
-
       const hasMultiple = visuals.length > 1;
       dom.viewerNav.style.display = hasMultiple ? "flex" : "none";
       dom.viewerPrevBtn.disabled = !hasMultiple;
@@ -1873,7 +1589,6 @@
       state.viewer.visuals = product.visuals;
       state.viewer.currentIndex = Math.max(0, Math.min(startIndex, product.visuals.length - 1));
       state.viewer.lastFocusedElement = triggerElement || document.activeElement;
-
       dom.viewerModalTitle.textContent = product.name;
       renderViewerSlide();
       dom.viewerModal.classList.add("open");
@@ -1900,7 +1615,7 @@
     }
 
     // =========================================================================
-    // SINGLE-FIELD STEPPER ORDER MODAL & SUBMISSION
+    // ORDER MODAL (DUAL MODE: WIZARD OR CLASSIC)
     // =========================================================================
 
     function setOrderMessage(type, text) {
@@ -1913,134 +1628,264 @@
       dom.orderFormMessage.className = `form-message visible ${type}`;
     }
 
-    function isValidEmail(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
+    function buildFieldBlock(field) {
+      const block = document.createElement("div");
+      block.className = `field-block${field.fullWidth ? " full-width" : ""}`;
 
-    function saveCurrentStepInput() {
-      const step = ORDER_STEPS[state.orderStepIndex];
-      const fieldEl = document.getElementById("stepFieldInput");
-      if (!step || !fieldEl) return;
-      state.orderAnswers[step.key] = fieldEl.value;
-    }
+      const labelRow = document.createElement("div");
+      labelRow.className = "field-label-row";
 
-    function validateStep(stepIndex) {
-      const step = ORDER_STEPS[stepIndex];
-      if (!step) return { ok: false, message: "Invalid step." };
+      const label = document.createElement("label");
+      label.className = "field-label";
+      label.htmlFor = `field_${field.key}`;
+      label.textContent = field.label;
 
-      const raw = String(state.orderAnswers[step.key] ?? "").trim();
+      const badge = document.createElement("span");
+      badge.className = `field-badge${field.required ? "" : " optional"}`;
+      badge.textContent = field.required ? "Required" : "Optional";
 
-      if (step.required && !raw) {
-        return { ok: false, message: `Please enter ${step.heading.toLowerCase()} before continuing.` };
-      }
+      labelRow.appendChild(label);
+      labelRow.appendChild(badge);
 
-      if (step.key === "quantity") {
-        const qty = Number(raw);
-        if (!Number.isInteger(qty) || qty < 1) {
-          return { ok: false, message: "Please enter a valid whole number quantity of at least 1." };
-        }
-      }
-
-      if (step.key === "email" && !isValidEmail(raw)) {
-        return { ok: false, message: "Please enter a valid business email address." };
-      }
-
-      if (step.key === "website" && raw && !sanitizeSafeUrl(raw)) {
-        return {
-          ok: false,
-          message: "Please enter a valid website starting with https:// or http://, or leave it blank."
-        };
-      }
-
-      return { ok: true, message: "" };
-    }
-
-    function renderOrderStep() {
-      const total = ORDER_STEPS.length;
-      const index = state.orderStepIndex;
-      const step = ORDER_STEPS[index];
-      const pct = Math.round(((index + 1) / total) * 100);
-
-      dom.stepCounterText.textContent = `Step ${index + 1} of ${total}`;
-      dom.stepPercentText.textContent = `${pct}%`;
-      dom.stepperFill.style.width = `${pct}%`;
-
-      dom.stepRequiredBadge.textContent = step.required ? "Required" : "Optional";
-      dom.stepRequiredBadge.classList.toggle("optional", !step.required);
-
-      dom.stepHeading.textContent = step.heading;
-      dom.stepDescription.textContent = step.description;
-      dom.stepHint.textContent = step.hint || "";
-
-      dom.stepInputMount.innerHTML = "";
-      const isTextarea = step.inputType === "textarea";
+      const isTextarea = field.inputType === "textarea";
       const input = document.createElement(isTextarea ? "textarea" : "input");
-      input.id = "stepFieldInput";
-      input.name = step.key;
+      input.id = `field_${field.key}`;
+      input.name = field.key;
       input.className = "form-control";
-      input.placeholder = step.placeholder || "";
-      input.maxLength = step.maxLength || 500;
+      input.placeholder = field.placeholder || "";
+      input.maxLength = field.maxLength || 500;
 
       if (!isTextarea) {
-        input.type = step.inputType;
-        if (step.inputType === "number") {
-          input.min = String(step.min ?? 1);
-          input.max = String(step.max ?? 1000000);
+        input.type = field.inputType;
+        if (field.inputType === "number") {
+          input.min = String(field.min ?? 1);
+          input.max = String(field.max ?? 1000000);
           input.step = "1";
         }
       }
 
-      input.value = String(state.orderAnswers[step.key] ?? "");
+      input.value = String(state.orderAnswers[field.key] ?? "");
+
+      const errEl = document.createElement("p");
+      errEl.id = `err_${field.key}`;
+      errEl.className = "field-error";
 
       input.addEventListener("input", () => {
-        state.orderAnswers[step.key] = input.value;
-        if (dom.orderFormMessage.classList.contains("error")) {
-          setOrderMessage("", "");
+        state.orderAnswers[field.key] = input.value;
+        if (input.classList.contains("invalid")) {
+          const err = validateField(field, input.value);
+          input.classList.toggle("invalid", Boolean(err));
+          errEl.textContent = err;
+          errEl.classList.toggle("visible", Boolean(err));
         }
+        if (dom.orderFormMessage.classList.contains("error")) setOrderMessage("", "");
       });
 
-      if (!isTextarea) {
-        input.addEventListener("keydown", (event) => {
-          if (event.key === "Enter") {
-            event.preventDefault();
-            if (index < total - 1) {
-              goToNextStep();
-            } else {
-              dom.orderForm.requestSubmit();
-            }
+      const help = document.createElement("p");
+      help.className = "field-help";
+      help.textContent = field.help || "";
+
+      block.appendChild(labelRow);
+      block.appendChild(input);
+      block.appendChild(help);
+      block.appendChild(errEl);
+      return { block, input };
+    }
+
+    function saveVisibleInputs() {
+      for (const field of ALL_FIELDS) {
+        const el = document.getElementById(`field_${field.key}`);
+        if (el) state.orderAnswers[field.key] = el.value;
+      }
+    }
+
+    function validateFieldList(fields, showInlineErrors = true) {
+      let firstInvalidKey = null;
+      let firstErrorMsg = "";
+      for (const field of fields) {
+        const err = validateField(field, state.orderAnswers[field.key]);
+        if (showInlineErrors) {
+          const inputEl = document.getElementById(`field_${field.key}`);
+          const errEl = document.getElementById(`err_${field.key}`);
+          if (inputEl) inputEl.classList.toggle("invalid", Boolean(err));
+          if (errEl) {
+            errEl.textContent = err;
+            errEl.classList.toggle("visible", Boolean(err));
           }
+        }
+        if (err && !firstInvalidKey) {
+          firstInvalidKey = field.key;
+          firstErrorMsg = err;
+        }
+      }
+      return { ok: !firstInvalidKey, firstInvalidKey, firstErrorMsg };
+    }
+
+    function renderReviewStep() {
+      dom.stepCard.innerHTML = "";
+      const heading = document.createElement("h3");
+      heading.className = "step-heading";
+      heading.textContent = "Review Your Order";
+
+      const desc = document.createElement("p");
+      desc.className = "step-description";
+      desc.textContent = "Please double-check all details below before submitting. Click Edit on any section to make changes.";
+
+      const list = document.createElement("div");
+      list.className = "review-list";
+
+      ORDER_GROUPS.forEach((group, groupIdx) => {
+        const section = document.createElement("div");
+        section.className = "review-section";
+
+        const header = document.createElement("div");
+        header.className = "review-section-header";
+
+        const title = document.createElement("h4");
+        title.className = "review-section-title";
+        title.textContent = group.title;
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn-link-sm";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => {
+          state.orderStepIndex = groupIdx;
+          setOrderMessage("", "");
+          renderOrderStep();
         });
+
+        header.appendChild(title);
+        header.appendChild(editBtn);
+
+        const items = document.createElement("div");
+        items.className = "review-items";
+
+        for (const field of group.fields) {
+          const item = document.createElement("div");
+          item.className = "review-item";
+          const keyEl = document.createElement("span");
+          keyEl.className = "review-key";
+          keyEl.textContent = field.label;
+
+          const valRaw = String(state.orderAnswers[field.key] ?? "").trim();
+          const valEl = document.createElement("span");
+          valEl.className = `review-val${valRaw ? "" : " empty"}`;
+          valEl.textContent = valRaw || "Not provided";
+
+          item.appendChild(keyEl);
+          item.appendChild(valEl);
+          items.appendChild(item);
+        }
+
+        section.appendChild(header);
+        section.appendChild(items);
+        list.appendChild(section);
+      });
+
+      dom.stepCard.appendChild(heading);
+      dom.stepCard.appendChild(desc);
+      dom.stepCard.appendChild(list);
+    }
+
+    function renderClassicForm() {
+      dom.stepperProgressWrap.style.display = "none";
+      dom.prevStepBtn.style.display = "none";
+      dom.nextStepBtn.style.display = "none";
+      dom.submitOrderBtn.style.display = "inline-flex";
+      dom.submitOrderBtn.textContent = "Submit Order";
+      dom.orderModalSubtitle.textContent = "Complete all required fields below (Classic single-screen view).";
+
+      dom.stepCard.innerHTML = "";
+      const grid = document.createElement("div");
+      grid.className = "classic-grid";
+      let firstInput = null;
+      for (const field of ALL_FIELDS) {
+        const { block, input } = buildFieldBlock(field);
+        grid.appendChild(block);
+        if (!firstInput) firstInput = input;
+      }
+      dom.stepCard.appendChild(grid);
+      if (firstInput) requestAnimationFrame(() => firstInput.focus());
+    }
+
+    function renderOrderStep() {
+      if (state.orderFormMode === "classic") {
+        renderClassicForm();
+        return;
       }
 
-      dom.stepInputMount.appendChild(input);
+      dom.stepperProgressWrap.style.display = "block";
+      dom.prevStepBtn.style.display = "inline-flex";
 
-      const isFirst = index === 0;
-      const isLast = index === total - 1;
+      const idx = state.orderStepIndex;
+      const isReview = idx === REVIEW_STEP_INDEX;
+      const pct = Math.round(((idx + 1) / TOTAL_STEPS) * 100);
 
-      dom.prevStepBtn.disabled = isFirst;
-      dom.nextStepBtn.style.display = isLast ? "none" : "inline-flex";
-      dom.submitOrderBtn.style.display = isLast ? "inline-flex" : "none";
+      dom.stepCounterText.textContent = isReview
+        ? `Step ${TOTAL_STEPS} of ${TOTAL_STEPS} — Review`
+        : `Step ${idx + 1} of ${TOTAL_STEPS}`;
+      dom.stepPercentText.textContent = `${pct}%`;
+      dom.stepperFill.style.width = `${pct}%`;
 
-      requestAnimationFrame(() => input.focus());
+      dom.prevStepBtn.disabled = idx === 0;
+      dom.nextStepBtn.style.display = isReview ? "none" : "inline-flex";
+      dom.nextStepBtn.textContent = idx === ORDER_GROUPS.length - 1 ? "Review Order" : "Next";
+      dom.submitOrderBtn.style.display = isReview ? "inline-flex" : "none";
+      dom.submitOrderBtn.textContent = "Confirm & Submit Order";
+
+      if (isReview) {
+        renderReviewStep();
+        dom.orderModalSubtitle.textContent = `Check your details for ${state.activeOrderProduct?.name || "this product"}.`;
+        return;
+      }
+
+      const group = ORDER_GROUPS[idx];
+      dom.orderModalSubtitle.textContent = `Group ${idx + 1}: ${group.title}`;
+      dom.stepCard.innerHTML = "";
+
+      const heading = document.createElement("h3");
+      heading.className = "step-heading";
+      heading.textContent = group.title;
+
+      const desc = document.createElement("p");
+      desc.className = "step-description";
+      desc.textContent = group.description;
+
+      const stack = document.createElement("div");
+      stack.className = "group-fields-stack";
+
+      let firstInput = null;
+      for (const field of group.fields) {
+        const { block, input } = buildFieldBlock(field);
+        stack.appendChild(block);
+        if (!firstInput) firstInput = input;
+      }
+
+      dom.stepCard.appendChild(heading);
+      dom.stepCard.appendChild(desc);
+      dom.stepCard.appendChild(stack);
+      if (firstInput) requestAnimationFrame(() => firstInput.focus());
     }
 
     function goToNextStep() {
-      saveCurrentStepInput();
-      const check = validateStep(state.orderStepIndex);
+      saveVisibleInputs();
+      const group = ORDER_GROUPS[state.orderStepIndex];
+      const check = validateFieldList(group ? group.fields : [], true);
       if (!check.ok) {
-        setOrderMessage("error", check.message);
-        document.getElementById("stepFieldInput")?.focus();
+        setOrderMessage("error", "Please fix the highlighted field(s) before continuing.");
+        document.getElementById(`field_${check.firstInvalidKey}`)?.focus();
         return;
       }
       setOrderMessage("", "");
-      if (state.orderStepIndex < ORDER_STEPS.length - 1) {
+      if (state.orderStepIndex < REVIEW_STEP_INDEX) {
         state.orderStepIndex += 1;
         renderOrderStep();
       }
     }
 
     function goToPrevStep() {
-      saveCurrentStepInput();
+      if (state.orderStepIndex < REVIEW_STEP_INDEX) saveVisibleInputs();
       setOrderMessage("", "");
       if (state.orderStepIndex > 0) {
         state.orderStepIndex -= 1;
@@ -2054,17 +1899,16 @@
       state.isSubmittingOrder = false;
       state.orderStepIndex = 0;
       state.orderAnswers = {};
+      state.orderFormMode = getSavedFormMode();
 
       dom.orderStepperContainer.style.display = "block";
-      dom.prevStepBtn.style.display = "inline-flex";
+      dom.orderSuccessView.hidden = true;
+      dom.orderFooterNav.style.display = "flex";
       dom.submitOrderBtn.disabled = false;
-      dom.submitOrderBtn.textContent = "Submit Order";
       dom.cancelOrderBtn.textContent = "Cancel";
       setOrderMessage("", "");
 
       dom.orderModalTitle.textContent = `Order: ${product.name}`;
-      dom.orderModalSubtitle.textContent = `Answer one question at a time for ${product.name}.`;
-
       dom.orderModal.classList.add("open");
       document.body.style.overflow = "hidden";
       renderOrderStep();
@@ -2081,7 +1925,7 @@
       event.preventDefault();
       if (state.isSubmittingOrder) return;
 
-      saveCurrentStepInput();
+      saveVisibleInputs();
 
       const selected = state.activeOrderProduct;
       if (!selected) {
@@ -2091,53 +1935,48 @@
 
       const liveProduct = state.productsMap.get(selected.id);
       if (!liveProduct || liveProduct.type !== "normal") {
-        setOrderMessage(
-          "error",
-          "This product is no longer available for ordering. Please close this form and refresh the catalogue."
-        );
+        setOrderMessage("error", "This product is no longer available for ordering. Please close this form and refresh.");
         return;
       }
 
-      // Validate all required steps so nothing is missed if submitted directly
-      for (let i = 0; i < ORDER_STEPS.length; i++) {
-        const check = validateStep(i);
+      if (state.orderFormMode === "classic") {
+        const check = validateFieldList(ALL_FIELDS, true);
         if (!check.ok) {
-          state.orderStepIndex = i;
-          renderOrderStep();
-          setOrderMessage("error", check.message);
+          setOrderMessage("error", check.firstErrorMsg);
+          document.getElementById(`field_${check.firstInvalidKey}`)?.focus();
           return;
+        }
+      } else {
+        for (let g = 0; g < ORDER_GROUPS.length; g++) {
+          const check = validateFieldList(ORDER_GROUPS[g].fields, false);
+          if (!check.ok) {
+            state.orderStepIndex = g;
+            renderOrderStep();
+            validateFieldList(ORDER_GROUPS[g].fields, true);
+            setOrderMessage("error", check.firstErrorMsg);
+            return;
+          }
         }
       }
 
       const getText = (key) => String(state.orderAnswers[key] || "").trim();
-
-      const businessName = getText("businessName");
-      const businessAddress = getText("businessAddress");
-      const services = getText("services");
-      const specifications = getText("specifications");
-      const quantity = Number(getText("quantity"));
-      const designTheme = getText("designTheme");
-      const businessDescription = getText("businessDescription");
-      const contact = getText("contact");
       const email = getText("email");
       const website = getText("website");
-      const deliveryLocation = getText("deliveryLocation");
-      const deliveryContact = getText("deliveryContact");
       const additionalInstructions = getText("additionalInstructions");
 
       const customerPayload = {
-        businessName,
-        businessAddress,
-        services,
-        specifications,
-        quantity,
-        businessDescription,
-        designTheme,
-        contact,
+        businessName: getText("businessName"),
+        businessAddress: getText("businessAddress"),
+        services: getText("services"),
+        specifications: getText("specifications"),
+        quantity: Number(getText("quantity")),
+        businessDescription: getText("businessDescription"),
+        designTheme: getText("designTheme"),
+        contact: getText("contact"),
         email,
         website: website ? sanitizeSafeUrl(website) : "",
-        deliveryLocation,
-        deliveryContact
+        deliveryLocation: getText("deliveryLocation"),
+        deliveryContact: getText("deliveryContact")
       };
 
       if (additionalInstructions) {
@@ -2168,22 +2007,20 @@
         await set(newOrderRef, orderPayload);
 
         dom.orderStepperContainer.style.display = "none";
-        dom.prevStepBtn.style.display = "none";
-        dom.nextStepBtn.style.display = "none";
-        dom.submitOrderBtn.style.display = "none";
-        dom.cancelOrderBtn.textContent = "Close";
-        setOrderMessage(
-          "success",
-          `Your order for ${liveProduct.name} has been submitted successfully. Reference ID: ${newOrderRef.key}`
-        );
+        dom.orderFooterNav.style.display = "none";
+        dom.cancelOrderBtn.textContent = "Done";
+        dom.orderModalSubtitle.textContent = "Confirmation summary";
+
+        dom.successCopyText.textContent =
+          `Thank you! Your order for ${liveProduct.name} has been received. ` +
+          `We'll shortly send a confirmation email to ${email} with your order summary and available payment options before processing and delivery.`;
+        dom.successRefId.textContent = newOrderRef.key;
+        dom.orderSuccessView.hidden = false;
       } catch (error) {
         console.error("Order submission failed:", error);
-        setOrderMessage(
-          "error",
-          "We could not submit your order right now. Please check your connection and try again."
-        );
+        setOrderMessage("error", "We could not submit your order right now. Please check your connection and try again.");
         dom.submitOrderBtn.disabled = false;
-        dom.submitOrderBtn.textContent = "Submit Order";
+        dom.submitOrderBtn.textContent = state.orderFormMode === "classic" ? "Submit Order" : "Confirm & Submit Order";
       } finally {
         state.isSubmittingOrder = false;
       }
@@ -2192,6 +2029,7 @@
     // =========================================================================
     // FIREBASE LISTENERS
     // =========================================================================
+
     function initializeFirebaseListeners() {
       const connectedRef = ref(database, ".info/connected");
       onValue(
@@ -2287,11 +2125,10 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
-        if (dom.viewerModal.classList.contains("open")) {
-          closeViewer();
-        } else if (dom.orderModal.classList.contains("open")) {
-          closeOrderModal();
-        }
+        if (dom.settingsModal.classList.contains("open")) closeSettingsModal();
+        else if (dom.viewerModal.classList.contains("open")) closeViewer();
+        else if (dom.orderModal.classList.contains("open")) closeOrderModal();
+        else if (dom.gearTipPopover.classList.contains("visible")) hideGearTip(true);
       } else if (dom.viewerModal.classList.contains("open")) {
         if (event.key === "ArrowLeft") stepViewer(-1);
         if (event.key === "ArrowRight") stepViewer(1);
